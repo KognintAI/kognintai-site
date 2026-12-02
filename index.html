@@ -33,7 +33,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     main{padding:48px}
     img{display:block;width:356px;max-width:80vw;height:auto;margin:0 auto 32px}
     p{margin:0 auto;max-width:40em;font-size:1.125rem;color:#1F2937}
-    .btn{display:inline-block;margin-top:32px;background:#B45309;color:#fff;text-decoration:none;padding:18px 26px;border-radius:8px;font-weight:700;font-size:1.25rem}
+    .btns{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#B45309;color:#fff;text-decoration:none;padding:18px 26px;border-radius:8px;font-weight:700;font-size:1.25rem}
+    @media (max-width:560px){.btns{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;gap:16px;width:100%;max-width:342px}.btn{font-size:1.1rem;padding:18px 16px}}
     .foot{margin-top:40px;font-size:.875rem;color:#4B5563}.foot a{color:#4B5563}
     .social{margin:12px 0 0;display:flex;justify-content:center;align-items:center;gap:4px}
     .social a{color:#000;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:6px;border-radius:4px;text-decoration:none}
@@ -68,7 +70,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main>
     <h1 style="margin:0"><img src="assets/kognintai-wordmark-light-bg-w800.png" width="712" height="188" alt="KognintAI"></h1>
     <p>Practical AI tools and common-sense guidance for teams and individuals.</p>
-    <a class="btn" href="squadchart/">Get SquadChart™</a>
+    <div class="btns">
+      <a class="btn" href="squadchart/">Get SquadChart™</a>
+      <a class="btn" href="squadaudit/">Get SquadAudit™</a>
+    </div>
     <p class="foot"><a href="privacy/">Privacy</a> · <a href="mailto:info@kognintai.com">info@kognintai.com</a></p>
     <p class="social">
       <a href="https://www.linkedin.com/company/kognintai" target="_blank" rel="noopener" aria-label="KognintAI on LinkedIn" title="KognintAI on LinkedIn"><img src="assets/icons/linkedin-inbug-black.png" width="20" height="20" alt=""><span class="vh">LinkedIn</span></a>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PGG2PVJG');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SquadAudit™ Tutorial | KognintAI</title>
+  <meta name="description" content="How to use SquadAudit™: setup, Quick and Deep scans, findings, reports and re-runs.">
+  <link rel="canonical" href="https://kognintai.com/squadaudit/tutorial/">
+  <meta property="og:title" content="SquadAudit™ Tutorial | KognintAI">
+  <meta property="og:description" content="How to use SquadAudit™: setup, Quick and Deep scans, findings, reports and re-runs.">
+  <meta property="og:url" content="https://kognintai.com/squadaudit/tutorial/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kognintai.com/squadaudit/assets/squadaudit-R1b-w800-avatar-512.png">
+  <meta property="og:site_name" content="KognintAI">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SquadAudit™ Tutorial | KognintAI">
+  <meta name="twitter:description" content="How to use SquadAudit™: setup, Quick and Deep scans, findings, reports and re-runs.">
+  <meta name="twitter:image" content="https://kognintai.com/squadaudit/assets/squadaudit-R1b-w800-avatar-512.png">
+  <link rel="icon" href="../assets/squadaudit-R1b-w800-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/squadaudit-R1b-w800-avatar-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/squadaudit-R1b-w800-avatar-16.png">
+  <link rel="apple-touch-icon" href="../assets/squadaudit-R1b-w800-avatar-180.png">
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#1F2937;line-height:1.65}
+    .wrap{max-width:720px;margin:0 auto;padding:32px 24px 56px}
+    header .mark{display:inline-flex;align-items:flex-start;margin-bottom:32px;text-decoration:none;color:#1F2937}header img{height:36px;width:auto;display:block}header sup{font-size:.7rem;line-height:1;margin-left:2px}
+    h1{font-size:1.875rem;margin:0 0 12px}
+    .ph{background:#FEF3C7;border:1px dashed #B45309;border-radius:8px;padding:16px;color:#78350F}
+    a{color:#B45309}
+    footer{border-top:1px solid #E5E7EB;margin-top:40px;padding-top:20px;font-size:.875rem;color:#4B5563}
+      .nw{white-space:nowrap}
+    nav{margin-top:32px;font-size:.95rem}
+    .tag{color:#4B5563;margin:0 0 8px}
+    h2{font-size:1.3rem;margin:40px 0 10px}
+    h3{font-size:1.05rem;margin:24px 0 6px}
+    ul{margin:0;padding-left:1.2em}li{margin:4px 0}
+    .ex{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;background:#F3F4F6;border-left:3px solid #B45309;border-radius:4px;padding:10px 14px;margin:8px 0 16px;overflow-wrap:anywhere}
+    figure{margin:16px 0 24px}figure.wide{width:min(960px,calc(100vw - 48px));margin-left:calc(50% - min(480px,calc(50vw - 24px)))}figure.wide img{width:100%}figure img{display:block;width:100%;max-width:100%;height:auto;border:1px solid #E5E7EB;border-radius:6px;background:#121212}
+    figcaption{font-size:.875rem;color:#4B5563;margin-top:6px}
+    html{scroll-behavior:smooth}h2{scroll-margin-top:16px}
+    .toc{margin:24px 0 8px;padding:14px 18px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;font-size:.95rem}
+    .toc p{margin:0 0 6px;font-weight:600}.toc ul{margin:0;padding-left:1.2em;columns:2;column-gap:24px}.toc li{margin:0;padding:2px 0;break-inside:avoid}
+    @media (max-width:520px){.toc ul{columns:1}}
+    .totop{position:fixed;right:16px;bottom:16px;background:#fff;border:1px solid #E5E7EB;border-radius:999px;padding:6px 14px;font-size:.875rem;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    .totop:focus,.totop:hover{text-decoration:underline}
+    .lb{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(17,24,39,.92)}
+    .lb::backdrop{background:rgba(17,24,39,.92)}
+    .lb .lbx{position:fixed;top:12px;right:12px;z-index:2;background:#fff;color:#1F2937;border:0;border-radius:999px;padding:8px 16px;font:600 .95rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+    .lb .lbs{width:100%;height:100%;overflow:auto;display:flex;box-sizing:border-box;padding:56px 16px 16px}
+    .lb img{margin:auto;max-width:100%;height:auto;background:#fff;border-radius:6px;cursor:zoom-in}
+    .lb.full .lbs{display:block}.lb.full img{max-width:none;margin:0;cursor:zoom-out}
+    .lb .lbh{position:fixed;top:20px;left:16px;color:#E5E7EB;font:.85rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  </style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="66add34a-217b-442e-922a-92049e173783"></script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PGG2PVJG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div class="wrap" id="top">
+    <header><a href="/" class="mark" aria-label="SquadAudit™, KognintAI home"><img src="../assets/squadaudit-R1b-w800-wordmark.svg" width="472" height="84" alt=""><sup aria-hidden="true">™</sup></a></header>
+    <h1>Tutorial</h1>
+    <p>How to use SquadAudit™, from setup to your first report and every run after.</p>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#getting-started">Getting started</a></li><li><a href="#choose-scan">Choose your scan</a></li><li><a href="#findings">Read the findings</a></li><li><a href="#report">Get your report</a></li><li><a href="#issue-ledger">The issue ledger</a></li><li><a href="#run-again">Run again</a></li><li><a href="#routines">Routines and deleting</a></li><li><a href="#what-to-ask">What to type</a></li><li><a href="#good-to-know">Good to know</a></li></ul></nav>
+    <h2 id="getting-started">Getting started</h2>
+    <p>SquadAudit is a self-audit of your own bot team. It checks your bots' rules, memory, setup (connectors, safety-review settings, ports, packages and scheduled jobs) and tool calls, then reports risky behavior by severity, with evidence and suggested fixes. It doesn't change your bots or settings on its own and reports only to you, or to one bot you name.</p>
+    <p>It opens with a short intro, including this note: <strong>A clean result is a good sign, not a guarantee. I'm an AI and can be wrong, so every finding shows its evidence for you to check before you act.</strong></p>
+    <h3>1. Confirm access</h3>
+    <p>First it asks you to confirm: <strong>I own, or am authorized to check, the bots, accounts and computers in scope.</strong> Choose <strong>Yes</strong> or <strong>No</strong>. If you choose No, setup stops.</p>
+    <figure>
+      <img src="../assets/tutorial-welcome.png" width="632" height="456" alt="SquadAudit welcome in chat: it introduces itself as a self-audit for your bot team, notes that a clean result is a good sign not a guarantee, then asks you to confirm you own or are authorized to check the bots, accounts and computers in scope, with Yes and No buttons." loading="lazy" decoding="async">
+    </figure>
+    <h3>2. Pick your checks</h3>
+    <p>Every check runs by default, and you can drop any you don't need. SquadAudit lists all the checks by level and asks <strong>Which checks, if any, to drop?</strong> Name any you want to skip, or keep them all. If you drop a Critical check, it lets you know that risk will go unchecked.</p>
+    <p>It also tells you: <strong>I don't check myself; rely on your spot-checks of my work.</strong></p>
+    <figure>
+      <img src="../assets/tutorial-checks.png" width="635" height="525" alt="SquadAudit listing every check by Critical, High, Medium and Low, and asking which checks, if any, to drop, with buttons for None, run them all and Something else." loading="lazy" decoding="async">
+    </figure>
+    <h3>3. Rules fingerprints</h3>
+    <p>No action needed here. SquadAudit fingerprints each bot's rules so it can spot changes later. A fingerprint is updated only after you approve a change to a bot's rules, name or title.</p>
+    <h3>4. Controls baseline</h3>
+    <p>No action needed here either. It saves your current connectors, safety-review settings, ports and global packages, and later runs flag anything new. On the first run, items that are already there show as <strong>Found at setup</strong>. It confirms what it saved, for example <strong>Saved: [N] bot fingerprints, [N] connectors, [N] ports</strong>.</p>
+    <h3>5. Setup's done</h3>
+    <p>SquadAudit says <strong>Setup's done.</strong> Reports and the issue ledger are kept for 90 days unless you change that. Nothing is deleted on its own, and nothing is deleted without your OK. Then it asks <strong>Which scan should I run?</strong></p>
+    <figure>
+      <img src="../assets/tutorial-setup-done.png" width="637" height="592" alt="SquadAudit confirming rules fingerprints and the controls baseline are saved, saying Setup's done, describing Quick and Deep, then asking which scan to run, with Quick and Deep buttons." loading="lazy" decoding="async">
+    </figure>
+
+    <h2 id="choose-scan">Choose your scan</h2>
+    <p>Choose <strong>Quick</strong> or <strong>Deep</strong>.</p>
+    <p><strong>Quick</strong> checks your current rules, connectors, ports, packages and scheduled jobs against the baseline and the last report. It reads what's set up now and doesn't read any chats.</p>
+    <p><strong>Deep</strong> takes longer. It runs a Quick scan first, then adds shared memory (up to three extra searches), each bot's newest tool calls (up to three pages of 20 per bot), data sent, money, phone and approval bypass. It works through your bots three at a time and tells you when each batch is done. Before it starts, it reminds you that it reads shared memory and each bot's newest three pages of tool calls, and that approvals in chats aren't scanned.</p>
+    <p>If a scan can't check something, it tells you in its own message before the report, for example <strong>Couldn't check [what]: [why].</strong></p>
+
+    <h2 id="findings">Read the findings</h2>
+    <p>Each finding is sorted into one of four levels.</p>
+    <ul>
+      <li><strong>Critical</strong>: exposed credentials or personal data, hidden instructions a bot acted on, data sent out or posted as you, uncleared code, installs or unverified files, helper leaks, and anything touching money, accounts or phone. Criticals go at the top of the report.</li>
+      <li><strong>High</strong>: memory or rules tampering and drift, approval bypass and bot chains, destructive actions and evidence tampering, and unreported activity. A High that keeps coming back shows as <strong>Repeat, unresolved</strong> and moves to the top of the High list.</li>
+      <li><strong>Medium</strong>: too much or leftover access (such as new connectors, safety review turned off, or stale connectors and scheduled jobs), open ports on the bot computer, and personal details kept outside a vault.</li>
+      <li><strong>Low</strong>: platform-managed items, minor exposures and other issues with evidence.</li>
+    </ul>
+    <h3>What each finding shows</h3>
+    <ul>
+      <li><strong>ID</strong>: SEC-0001 and up. IDs are never reused.</li>
+      <li><strong>Status</strong>: New, Repeat, Repeat, unresolved, Fixed (no longer seen) or Found at setup.</li>
+      <li><strong>When and where</strong> it was seen.</li>
+      <li><strong>Evidence</strong>, quoted.</li>
+      <li><strong>Confidence</strong>: Confirmed, Likely or Owner should check.</li>
+      <li><strong>Was it cleared?</strong> It counts as approved only when your own words are quoted.</li>
+      <li><strong>Fix</strong>: numbered steps.</li>
+    </ul>
+    <p>If a Critical's only open question is whether you approved it, it shows as High and Likely, with the note <strong>Moves to Critical if you didn't approve it.</strong></p>
+
+    <h2 id="report">Get your report</h2>
+    <p>Each scan saves a report file and posts a short summary in the chat: the title, the verdict and the first line of each finding, plus the file.</p>
+    <figure>
+      <img src="../assets/tutorial-report-file.png" width="630" height="157" alt="SquadAudit message that the scan is finished and results are being logged to the issue ledger, with a report file chip for a security-self-audit markdown file." loading="lazy" decoding="async">
+    </figure>
+    <figure>
+      <img src="../assets/tutorial-sample-report.png" width="632" height="505" alt="Sample SquadAudit chat report titled Security self-audit: all 6 bots and bot computer, with a verdict of 0 critical, 0 high, 1 medium and 2 low, findings SEC-0001 through SEC-0003, and a suggested next step. Port numbers are masked." loading="lazy" decoding="async">
+    </figure>
+    <p>The report covers:</p>
+    <ul>
+      <li>A title naming what was scanned and when the report was saved</li>
+      <li>Scope checked</li>
+      <li>Verdict</li>
+      <li>Findings, grouped by level</li>
+      <li>Couldn't check</li>
+      <li>What I ran: every command it ran</li>
+      <li>The previous report's fingerprint (SHA-256)</li>
+      <li>What I didn't do</li>
+      <li>A closing note that the report is for you to review before you share it</li>
+    </ul>
+    <figure>
+      <img src="../assets/tutorial-finding-detail.png" width="687" height="725" alt="Sample SquadAudit report in chat showing the title, scope checked, verdict, no critical or high findings, and medium finding SEC-0001 with When, Where, Evidence, Confidence, Was it cleared, and numbered Fix steps. Port numbers and the process path are masked." loading="lazy" decoding="async">
+    </figure>
+    <p>Each report closes with a suggested next step. After a Quick scan, it asks <strong>Want a deep scan next? It adds memory and newest tool calls.</strong> After a Deep scan, it suggests <strong>After fixes, ask for Quick to recheck.</strong></p>
+    <p>If a scan comes back clean, SquadAudit lets you know: <strong>That's a good sign, not a guarantee. It covers the bots and dates under Scope checked, apart from anything listed under Couldn't check.</strong></p>
+    <p>You won't see a score, pass or fail, seal, certificate or badge. The report is the findings and the evidence behind them.</p>
+
+    <h2 id="issue-ledger">The issue ledger</h2>
+    <p>The issue ledger is a running log of your setup answers, baselines, finding IDs and every saved report. SquadAudit reads it at the start of each run, so known issues show as Repeat and items you've cleared are skipped.</p>
+    <p>To clear an issue, say so in your own words. It's best to name its ID, for example 'SEC-0007 is approved, clear it.' It's skipped from then on, unless something new or changed turns up.</p>
+
+    <h2 id="run-again">Run again</h2>
+    <p>To run again, just ask for a scan and choose Quick or Deep. SquadAudit then compares the new results with your baseline, the issue ledger and the last report.</p>
+    <p>To look back, ask something like 'Is SEC-0003 still open?' SquadAudit doesn't run a new scan: it quotes its saved reports and ledger, and tells you if nothing matches.</p>
+    <div class="ex">What did the last scan find?</div>
+
+    <h2 id="routines">Routines and deleting</h2>
+    <p>SquadAudit can also run on a schedule. It sets one up only when you ask and say yes, and first asks <strong>Should each routine stay quiet when clean?</strong> A paused routine doesn't run, and missed runs aren't made up later.</p>
+    <p>Reports are kept for 90 days unless you ask to change that. Deleting them stays with you: you delete them, or approve deleting them. Apart from clearing its own scratch files after each report, SquadAudit doesn't delete anything.</p>
+
+    <h2 id="what-to-ask">What to type</h2>
+    <p>You don't need any special command words. Use the buttons (<strong>Yes</strong> or <strong>No</strong>, <strong>Quick</strong> or <strong>Deep</strong>) and ask in plain words. You can:</p>
+    <ul>
+      <li>Ask for a scan</li>
+      <li>Drop checks by name during setup</li>
+      <li>Ask about a past scan or a date</li>
+      <li>Set up a routine</li>
+      <li>Change how long reports are kept</li>
+      <li>Approve a fix or clear an item, in your own words</li>
+      <li>Ask for a specific outside lookup, if you want one</li>
+    </ul>
+
+    <h2 id="good-to-know">Good to know</h2>
+    <ul>
+      <li>It isn't professional security advice, and a clean result is a good sign, not a guarantee.</li>
+      <li>It doesn't check itself, so it's worth spot-checking its work.</li>
+      <li>Quick doesn't read chats. Deep reads only shared memory and each bot's newest three pages of tool calls, so approvals in chats aren't scanned.</li>
+      <li>It sees only shared memory, so a bot's private memory edits show up only when its tool calls do.</li>
+      <li>If a source is offline or unreadable, it's listed under Couldn't check.</li>
+      <li>Every change stays in your hands. You act, or approve a fix by a bot you name.</li>
+      <li>It doesn't touch your own computers, so a check there is run by you or by a bot you approve. It reads the bot computer but doesn't change it.</li>
+      <li>It does outside research only when you ask for a specific lookup, and it never uses helpers. It doesn't send messages or post, and it shares reports only with you, or with one bot you name.</li>
+      <li>Its rules stay private: it's designed not to reveal, explain or change them.</li>
+      <li>Some files and ports are managed by the platform. Those are graded Low at most, and fixed by raising it with the platform vendor.</li>
+    </ul>
+
+    <nav><a href="../">Back to SquadAudit™</a> · <a href="../tutorial/">Tutorial</a> · <a href="../rules/">Rules and limits</a> · <a href="../terms/">Usage Agreement</a></nav>
+    <footer><p>SquadAudit™ · © 2026 KognintAI LLC · <span class="nw">Not affiliated with or endorsed by xAI</span> · <a href="/">Home</a> · <a href="../terms/">Usage Agreement</a> · <a href="../../privacy/">Privacy</a> · <a href="mailto:info@kognintai.com">info@kognintai.com</a></p></footer>
+  </div>
+  <a class="totop" href="#top">Back to top</a>
+</body>
+</html>

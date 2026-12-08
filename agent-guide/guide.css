@@ -85,7 +85,10 @@ table.list thead .c-cmp{text-align:right}
 .prod-head .vendor{margin:2px 0 8px;color:var(--muted)}
 #compare-view .prod-head{margin-bottom:8px}
 .factsbox{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;padding:0 14px}
-.factsbox>summary{cursor:pointer;font-weight:600;padding:10px 0}
+.factshead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0}
+.factshead h3{margin:0;font-size:1rem}
+.detailsbtn{min-height:40px;padding:6px 14px;font-size:.9rem}
+.factspanel[hidden]{display:none}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px;margin:4px 0 12px;padding:0}
 .facts div{border-bottom:1px solid var(--line);padding:6px 0}
 .facts dt{font-weight:600;font-size:.8rem;color:var(--muted)}
@@ -357,3 +360,76 @@ table.cmp thead th .nogroup-note{font-weight:400}
    than its row (under ~340px) may its own text wrap. */
 .tchip{white-space:nowrap;max-width:100%}
 @media (max-width:339px){.tchip{white-space:normal}}
+
+/* ===== db-1.7.7 ===== */
+/* Product detail: vendor line carries the official site; three labelled fact pills under it */
+.prod-head .vendor{overflow-wrap:anywhere}
+.prod-head .vendor .offsite{white-space:normal}
+.factpills{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.factpill{display:inline-flex;flex-wrap:wrap;gap:0 4px;align-items:baseline;font-size:.85rem;line-height:1.4;padding:3px 10px;border:1px solid #D1D5DB;border-radius:999px;background:#fff;color:var(--ink);max-width:100%}
+.factpill .fp-label{color:var(--muted);font-weight:600}
+.factpill.nv{background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF}
+@media (max-width:1023px){
+  .factshead{display:block}
+  .factshead h3{margin:0 0 8px}
+  .detailsbtn{width:100%;min-height:44px;font-size:1rem}
+}
+/* Filter dropdowns: options with zero matches are greyed out (and disabled in the markup) */
+select option:disabled,select option[data-zero]{color:#9CA3AF}
+/* Compare: every product column the same width; group pills one per line and wrapping, so sources shown or hidden
+   never stretch a column */
+table.cmp{table-layout:fixed}
+table.cmp th,table.cmp td{overflow-wrap:anywhere}
+table.cmp thead th .tiers{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+table.cmp thead th .tchip{white-space:normal;max-width:100%;border-radius:10px}
+table.cmp .featcol{width:220px}
+@media (max-width:760px){
+  table.cmp{width:max(100%, calc(120px + var(--n, 2) * 118px));min-width:0}
+  table.cmp .featcol{width:120px}
+}
+/* Subpages: Back to the Guide button and up/down quick-scroll arrows */
+.backguide{margin:0 0 16px}
+html{scroll-padding-top:12px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.quickscroll{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.quickscroll a,.quickscroll button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:#fff;border:1px solid var(--line-strong);color:var(--ink);text-decoration:none;font-size:1.25rem;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.quickscroll a:hover,.quickscroll button:hover{background:var(--bg3)}
+.quickscroll a:focus-visible,.quickscroll button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* Keep the arrows off the text: on desktop they sit in the margin beside the 760px column; on narrower screens the
+   page keeps a right gutter for them */
+@media (max-width:1100px){
+  body.has-quickscroll .wrap{padding-right:68px}
+}
+@media (max-width:760px){
+  .quickscroll{right:8px;bottom:12px}
+  body.has-quickscroll .wrap{padding-right:60px;padding-left:16px}
+}
+/* Compare header: each product cell is a flex column filling the cell height, Remove pushed to the bottom so the
+   Remove buttons line up across columns whatever the pill count (height:1px on the cell lets the child use 100%) */
+table.cmp thead th:not(.featcol){height:1px}
+table.cmp thead th .cmphead{display:flex;flex-direction:column;align-items:flex-start;height:100%;min-height:100%}
+table.cmp thead th .cmphead .cmpremove{margin-top:auto;padding-top:6px}
+table.cmp thead th .cmphead .cmpremove .btn{margin-top:0}
+
+/* Product detail view (db-1.7.7, all widths): only the H1 and the database version line stay in the intro;
+   the two intro lines are hidden. The results and compare views keep both lines. */
+body[data-view="product"] .hero .lead,
+body[data-view="product"] .hero .note{display:none}
+
+/* Quick-scroll arrows on the product detail view (db-1.7.7): same look as the subpages, sitting just above the
+   compare tray (--tray-h is its live height, set in guide.js) so they never cover it; a right gutter keeps them off
+   the page content until the side margin is wide enough */
+.quickscroll button{cursor:pointer;padding:0;font-family:inherit;line-height:1}
+.quickscroll.pqs{bottom:calc(var(--tray-h, 0px) + 12px);z-index:9}
+.quickscroll.pqs[hidden]{display:none}
+@media (max-width:1340px){
+  body[data-view="product"] .wrap{padding-right:76px}
+}
+@media (max-width:760px){
+  .quickscroll.pqs{right:8px;bottom:calc(var(--tray-h, 0px) + 8px)}
+  body[data-view="product"] .wrap{padding-right:60px}
+}
+
+/* H1 trademark sign (the owner 11:13 AM): smaller (0.52em) and raised like a superscript; line-height 0 keeps the
+   heading's line height unchanged. The only H1 that reads "AI Agent Guide™" is on the main Guide page. */
+.hero h1 .tm{font-size:.52em;vertical-align:super;line-height:0;position:relative;top:-0.1em}

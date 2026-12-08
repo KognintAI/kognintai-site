@@ -18,27 +18,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="apple-touch-icon" href="../../assets/icon-512.png">
   <link rel="stylesheet" href="../guide.css">
 </head>
-<body>
+<body class="has-quickscroll">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PGG2PVJG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap" style="padding-bottom:48px">
-    <header class="top">
+    <header class="top" id="top">
       <a class="brand" href="../../" aria-label="KognintAI home"><img src="../../assets/kognintai-wordmark-light-bg-w800.png" width="712" height="188" alt="KognintAI"></a>
       <nav aria-label="Site"><a href="../../">Home</a><a href="../" aria-current="page">Agent Guide</a></nav>
     </header>
     <main id="main" class="doc" tabindex="-1">
+<p class="backguide"><a class="btn outline small" href="../">← Back to the Guide</a></p>
 <h1>About the AI Agent Guide</h1>
 <p>KognintAI LLC · Database version db-1.7.6 · Effective December 8, 2026</p>
 <h2>What the Guide does</h2>
 <p>The AI Agent Guide™ by KognintAI lets you look up bot products and compare up to 4 of them side by side. It uses our database, which rates bot products on what their official public pages document. Drawn from each product's public docs as of the date checked. Not advice or a recommendation, so confirm the details with the vendor.</p>
 <h2>How products are rated</h2>
-<p>Each product is rated on 24 features, grouped into five areas. For each feature, the product gets:</p>
-<ul><li><strong>Yes</strong>: the vendor's public pages document the feature;</li><li><strong>Partial</strong>: they document it partly, or in a limited form;</li><li><strong>No</strong>: the feature wasn't found on the pages we read, or the pages show the product doesn't have it;</li><li><strong>Not verified</strong>: we couldn't confirm it from the pages we read.</li></ul>
-<p>Feature coverage tiers are set from the share of applicable features that are documented, with partial features counted as half. Some other fields, such as Source (how each product's code is licensed), entry cost and release stage, are shown as filters. They don't count toward the tiers.</p>
-<p>Ratings link to a quote from the vendor's public page and the date we saw it, where we have one.</p>
+<p>Each product is rated on 24 features, grouped into five areas. Each feature is rated Yes, Partial, No or Not verified. <a href="#labels">What the labels mean</a>, below, explains each one.</p>
+<p>Feature coverage tiers are set from the share of applicable features that the vendor's pages document, with partial features counted as half. Some other fields, such as Code licence (how each product's code is licensed), entry cost and release stage, are shown as filters. They don't count toward the tiers.</p>
 <h2 id="groups">Product groups</h2>
 <p>Products are placed in one or more of three groups, so each product is compared with similar products:</p>
 <ul>
@@ -46,8 +45,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li><strong>Team &amp; Enterprise</strong>: Sold to teams or organizations as a workplace agent platform.</li>
 <li><strong>Personal</strong>: A finished assistant that its public pages present mainly for one person's own work or life, whether vendor-hosted, on-device or self-hosted (including open-source apps you install yourself), and that isn't a team workspace product.</li>
 </ul>
-<h2 id="source-filter">Source filter</h2>
-<p>The Source filter shows how each product's code is licensed. Open source is a filter, not a group, so an open-source product sits in one of the three groups. Pick one of these types, or Any to show all products:</p>
+<h2 id="code-licence">Code licence filter</h2>
+<p>The Code licence filter shows how each product's code is licensed. Open source is a filter, not a group, so an open-source product sits in one or more of the three groups. Pick one of these types, or Any to show all products:</p>
 <ul>
 <li><strong>Open source (OSI licence)</strong>: the product's core code is published under a licence approved by the Open Source Initiative (OSI).</li>
 <li><strong>Source-available or mixed</strong>: the code is public, but under a licence the OSI hasn't approved (for example, one that limits commercial use), or only part of the product is open source.</li>
@@ -55,12 +54,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li><strong>Not verified</strong>: we couldn't confirm the licence from the pages we read.</li>
 </ul>
 <h2>Tiers and ties</h2>
-<p>A product is compared only within each group it's in. There is no overall ranking.</p>
-<p>Within a group, products with close feature coverage are grouped in a tier and shown as tied. The tie band is one feature. We show tiers and ties instead of a single place in an order.</p>
+<p>A product is compared only within each group it's in. <strong>There is no overall ranking.</strong></p>
+<p>Within a group, products with close feature coverage are grouped in a <strong>tier</strong> and shown as <strong>tied</strong>. The tie band is one feature. Tier 1 is the group's top scorer and any product within one feature of it. Each group has its own tiers, so compare tiers only within a group. We show tiers and ties instead of a single place in an order.</p>
 <p>Feature coverage tiers count documented features. They don't measure quality, and they don't say which product is best for you.</p>
 <p>For more detail, see <a href="../scoring/">How tier scoring works</a>.</p>
-<h2>Dates and updates</h2>
-<p>Each rating is as of the date shown with it and the database version shown. We do a full refresh every quarter, counted from the last refresh date, and between refreshes we re-check only the entries affected when something changes. Ratings older than 120 days are shown as "Not verified". Some details may no longer be current, so please check the vendor's own pages too.</p>
+<h2 id="accuracy">Accuracy: how to read the data</h2>
+<h3 id="labels">What the labels mean</h3>
+<ul>
+<li><strong>Yes</strong>: the vendor's public pages document the feature.</li>
+<li><strong>Partial</strong>: they document it partly, or in a limited form.</li>
+<li><strong>No</strong>: the feature wasn't found on the pages we read, or the pages show the product doesn't have it. Each No carries a note that says which.</li>
+<li><strong>Not verified</strong>: we couldn't confirm it from the pages we read. It isn't a "no". The feature is left out when tiers are set.</li>
+</ul>
+<p><strong>Not found in docs.</strong> This label is on some No ratings. It means the feature wasn't found on the pages we read. It doesn't mean the product can't do it. The vendor may document it somewhere we didn't read, or add it later.</p>
+<p><strong>Rolling out as of &lt;date&gt;.</strong> A vendor page we saved says the feature itself is rolling out. We count it as documented (Yes), and the note says where and for whom, for example "not yet available on Enterprise teams". Beta, research preview, early access, waitlist and "coming soon" are counted as partial (Partial).</p>
+<h3>As of a date</h3>
+<p>Each rating, quote and number in the Guide is as of the date shown with it and the database version shown on the page. Products are updated after that date, so some details may no longer be current.</p>
+<p>We do a full refresh every quarter, counted from the last refresh date, and between refreshes we re-check only the entries affected when something changes. A rating older than 120 days is shown as "Not verified".</p>
+<h3>Sources</h3>
+<p>For each rating we may show a short quote from the vendor's public page, with a link and the date we saw it. Please check the vendor's own pages before you decide anything.</p>
 <h2>Who runs it</h2>
 <p>The Guide is run by KognintAI LLC.</p>
 <h2>Corrections</h2>
@@ -68,10 +80,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2>Reusing the data</h2>
 <p>The data the Guide shows is licensed under CC BY 4.0. You may copy, share and adapt it, including for business use, if you give credit. See the <a href="../terms/">Terms</a> page.</p>
     </main>
-    <footer class="site">
-      <p class="links"><a href="../">Agent Guide</a> · <a href="../about/">About</a> · <a href="../accuracy/">Accuracy</a> · <a href="../scoring/">Tier scoring</a> · <a href="../corrections/">Corrections</a> · <a href="../terms/">Terms</a> · <a href="../trademarks/">Trademarks</a> · <a href="../../privacy/">Privacy</a></p>
+    <footer class="site" id="page-end">
+      <p class="links"><a href="../">Agent Guide</a> · <a href="../about/">About</a> · <a href="../scoring/">Tier scoring</a> · <a href="../corrections/">Corrections</a> · <a href="../terms/">Terms</a> · <a href="../trademarks/">Trademarks</a> · <a href="../../privacy/">Privacy</a></p>
       <p class="copy">© 2026 KognintAI LLC · <a href="../../">Home</a> · <a href="mailto:info@kognintai.com">info@kognintai.com</a></p>
     </footer>
   </div>
+  <nav class="quickscroll" aria-label="Quick scroll"><a href="#top" aria-label="Scroll to the top" title="Scroll to the top"><span aria-hidden="true">↑</span></a><a href="#page-end" aria-label="Scroll to the end" title="Scroll to the end"><span aria-hidden="true">↓</span></a></nav>
 </body>
 </html>

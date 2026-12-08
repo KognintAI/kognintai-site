@@ -18,18 +18,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="apple-touch-icon" href="../../assets/icon-512.png">
   <link rel="stylesheet" href="../guide.css">
 </head>
-<body>
+<body class="has-quickscroll">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PGG2PVJG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap" style="padding-bottom:48px">
-    <header class="top">
+    <header class="top" id="top">
       <a class="brand" href="../../" aria-label="KognintAI home"><img src="../../assets/kognintai-wordmark-light-bg-w800.png" width="712" height="188" alt="KognintAI"></a>
       <nav aria-label="Site"><a href="../../">Home</a><a href="../" aria-current="page">Agent Guide</a></nav>
     </header>
     <main id="main" class="doc" tabindex="-1">
+<p class="backguide"><a class="btn outline small" href="../">← Back to the Guide</a></p>
 <h1>How tier scoring works</h1>
 <p>KognintAI LLC · Database version db-1.7.6</p>
 <p>Drawn from each product's public docs as of the date checked. Not advice or a recommendation, so confirm the details with the vendor.</p>
@@ -65,8 +66,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </ul>
 <p>Some products fit two groups. For example, a personal assistant can also be sold to teams as a workplace platform. Those products are in both groups and are compared in each. Today the Guide has 79 products, and 3 of them are in two groups. Platform-native has 7 products, Team &amp; Enterprise has 35 products and Personal has 40.</p>
 
-<h2 id="source-filter">Source filter</h2>
-<p>The Source filter shows how each product's code is licensed. Open source is a filter, not a group, so an open-source product sits in one of the three groups. Pick one of these types, or Any to show all products:</p>
+<h2 id="code-licence">Code licence filter</h2>
+<p>The Code licence filter shows how each product's code is licensed. Open source is a filter, not a group, so an open-source product sits in one or more of the three groups. Pick one of these types, or Any to show all products:</p>
 <ul>
 <li><strong>Open source (OSI licence)</strong>: the product's core code is published under a licence approved by the Open Source Initiative (OSI).</li>
 <li><strong>Source-available or mixed</strong>: the code is public, but under a licence the OSI hasn't approved (for example, one that limits commercial use), or only part of the product is open source.</li>
@@ -97,19 +98,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <h2>Filters and freshness</h2>
-<p>Three more features are shown only as filters: Source, Entry cost and Release stage. They don't change the score.</p>
+<p>Three more features are shown only as filters: Code licence, Entry cost and Release stage. They don't change the score.</p>
 <ul>
-<li><strong>Source</strong>: Open source (OSI licence), Source-available or mixed, Closed, or Not verified. See <a href="#source-filter">Source filter</a> above.</li>
+<li><strong>Code licence</strong>: Open source (OSI licence), Source-available or mixed, Closed, or Not verified. See <a href="#code-licence">Code licence filter</a> above.</li>
 <li><strong>Entry cost</strong>: <strong>Free option</strong> (an ongoing free plan, or free self-hosting), <strong>Free trial</strong> (no ongoing free plan, but a free trial or one-time free credits), <strong>Paid only</strong> (no free plan and no free trial) or <strong>Not verified</strong> (the saved pages don't clearly show which applies).</li>
 <li><strong>Release stage</strong>: Generally available, or Beta or preview.</li>
 </ul>
 <p>Each product shows the date it was checked. We do a full refresh every quarter, counted from the last refresh date, and between refreshes we re-check only the entries affected when something changes.</p>
-<p>See also: <a href="../accuracy/">Accuracy</a> · <a href="../about/">About</a></p>
+<p>See also: <a href="../about/">About</a> · <a href="../about/#accuracy">Accuracy: how to read the data</a></p>
 </main>
-    <footer class="site">
-      <p class="links"><a href="../">Agent Guide</a> · <a href="../about/">About</a> · <a href="../accuracy/">Accuracy</a> · <a href="../scoring/" aria-current="page">Tier scoring</a> · <a href="../corrections/">Corrections</a> · <a href="../terms/">Terms</a> · <a href="../trademarks/">Trademarks</a> · <a href="../../privacy/">Privacy</a></p>
+    <footer class="site" id="page-end">
+      <p class="links"><a href="../">Agent Guide</a> · <a href="../about/">About</a> · <a href="../scoring/" aria-current="page">Tier scoring</a> · <a href="../corrections/">Corrections</a> · <a href="../terms/">Terms</a> · <a href="../trademarks/">Trademarks</a> · <a href="../../privacy/">Privacy</a></p>
       <p class="copy">© 2026 KognintAI LLC · <a href="../../">Home</a> · <a href="mailto:info@kognintai.com">info@kognintai.com</a></p>
     </footer>
   </div>
+  <nav class="quickscroll" aria-label="Quick scroll"><a href="#top" aria-label="Scroll to the top" title="Scroll to the top"><span aria-hidden="true">↑</span></a><a href="#page-end" aria-label="Scroll to the end" title="Scroll to the end"><span aria-hidden="true">↓</span></a></nav>
 </body>
 </html>

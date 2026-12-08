@@ -75,14 +75,20 @@
     poolCount: function (n) { return n === 1 ? '1 product' : n + ' products'; },
     poolPick: 'Filter by this group',
     poolActive: 'Group filter on; pick again to clear it',
-    details: 'Product details'
+    details: 'Product details',
+    showDetails: 'Show details',
+    hideDetails: 'Hide details',
+    codeLicence: 'Code licence',
+    entryCost: 'Entry cost',
+    releaseStage: 'Release stage',
+    keyFacts: 'Key facts'
   };
   var RATING_CLASS = { 'Y': 'r-Y', 'P': 'r-P', 'N': 'r-N', 'not verified': 'r-nv' };
   // Cell labels (placeholders for Plan). N splits into "Not found" (not found in docs) and "No".
   var RATING_WORD = { 'Y': 'Yes', 'P': 'Partial', 'N': 'No', 'not verified': 'Not verified' };
   var SEG_OK = ['suite', 'team', 'consumer']; // product group filter values (db-1.7.6: three groups; an old ?seg=oss link falls back to all groups)
   var SEG_SHORT_BY_KEY = { suite: 'Platform-native', team: 'Team & Enterprise', consumer: 'Personal' };
-  var MAX_FEATS = 8; // most features that can be ticked at once
+  var MAX_FEATS = 10; // most features that can be ticked at once (db-1.7.7: was 8)
   var FEAT_ID_RE = /^I\d{2}$/;
   var SEG_SHORT = {
     'Platform-native agents': 'Platform-native',
@@ -131,7 +137,7 @@
     return out;
   }
   function costParam(p) { var v = (p || params()).get('cost'); v = COST_OLD[v] || v; return COST_OK.indexOf(v) >= 0 ? v : ''; }
-  // Source filter (?os=osi|mixed|closed|nv). Older links: yes = osi, no = closed.
+  // Code licence filter (?os=osi|mixed|closed|nv; db-1.7.7: label was "Source"). Older links: yes = osi, no = closed.
   var OS_OK = ['osi', 'mixed', 'closed', 'nv'];
   var OS_OLD = { yes: 'osi', no: 'closed' };
   function osParam(p) { var v = (p || params()).get('os'); v = OS_OLD[v] || v; return OS_OK.indexOf(v) >= 0 ? v : ''; }
@@ -326,7 +332,47 @@
   }
 
   // ---------- views ----------
+  // Filter order (desktop swap): the Features and Release stage fields are moved in the DOM itself, so the Tab order
+  // always matches what is on screen. Desktop (761px and wider): ... Code licence, Release stage, Features, Tier ...
+  // Phones (760px and narrower): the markup order ... Code licence, Features, Release stage, Tier ... (unchanged).
+  var filterOrder = (function () {
+    const feat = document.querySelector('.filters > .featfield');
+    const stage = $('stage') && $('stage').closest('.field');
+    if (!feat || !stage) return null;
+    const mq = window.matchMedia('(min-width:761px)');
+    const apply = () => {
+      const parent = feat.parentNode;
+      const active = document.activeElement;
+      const hadFocus = active && active !== document.body && (feat.contains(active) || stage.contains(active));
+      const desktop = mq.matches;
+      if (desktop && feat.previousElementSibling !== stage) parent.insertBefore(stage, feat);
+      else if (!desktop && stage.previousElementSibling !== feat) parent.insertBefore(feat, stage);
+      if (hadFocus && document.activeElement !== active) active.focus({ preventScroll: true });
+    };
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply); else mq.addListener(apply);
+    return apply;
+  })();
+
+  // Quick-scroll arrows (product view): buttons, so the URL and history are untouched; smooth only without reduced motion
+  (function () {
+    const qs = $('pqs'), tray = $('tray');
+    if (!qs) return;
+    const setTray = () => document.documentElement.style.setProperty('--tray-h', (tray && getComputedStyle(tray).display !== 'none' ? Math.ceil(tray.getBoundingClientRect().height) : 0) + 'px');
+    if (tray && window.ResizeObserver) new ResizeObserver(setTray).observe(tray);
+    setTray(); window.addEventListener('resize', setTray);
+    qs.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-qs]');
+      if (!btn) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const top = btn.dataset.qs === 'top' ? 0 : document.documentElement.scrollHeight;
+      window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  })();
+
   function show(which) {
+    document.body.dataset.view = which; // the product view hides the two intro lines (guide.css)
+    $('pqs').hidden = which !== 'product'; // quick-scroll arrows on the product view only
     $('search-view').hidden = which !== 'search';
     $('product-view').hidden = which !== 'product';
     $('compare-view').hidden = which !== 'compare';
@@ -449,6 +495,7 @@
         ]));
       });
       renderPool(r);
+      updateOptionCounts(r.option_counts);
       // Pager: always shows "Page x of y", with Previous / Next.
       var prevOff = r.page <= 1, nextOff = r.page >= r.pages;
       pager.appendChild(prevOff
@@ -464,6 +511,23 @@
       clear(list); clear(pager);
       status.textContent = errText(e); status.className = 'status err';
       setTimeout(function () { status.className = 'status'; }, 0);
+    });
+  }
+  // Option counts (db-1.7.7): /api/search returns option_counts = { seg|cost|os|stage|tier: { value: n } }, each counted
+  // with the other current filters but not its own. A zero option is greyed out and disabled, but an option that is
+  // already selected stays enabled so it can be cleared. With an older API (no option_counts) the labels stay plain.
+  var COUNT_SELECTS = ['seg', 'cost', 'os', 'stage', 'tier'];
+  function updateOptionCounts(oc) {
+    COUNT_SELECTS.forEach(function (id) {
+      var sel = $(id), counts = oc && oc[id];
+      Array.prototype.forEach.call(sel.options, function (o) {
+        if (!o.hasAttribute('data-label')) o.setAttribute('data-label', o.textContent);
+        var label = o.getAttribute('data-label');
+        var n = counts && typeof counts[o.value] === 'number' ? counts[o.value] : null;
+        o.textContent = n == null ? label : label + ' (' + n + ')';
+        o.disabled = n === 0 && o.value !== sel.value;
+        if (n === 0) o.setAttribute('data-zero', '1'); else o.removeAttribute('data-zero');
+      });
     });
   }
   function updateFilterCount(p) {
@@ -524,25 +588,36 @@
       document.title = p.name + ' | AI Agent Guide by KognintAI';
       view.removeChild(st);
       var h = el('h2', { id: 'prod-title', tabindex: '-1', text: p.name });
-      view.appendChild(el('div', { class: 'prod-head' }, [
-        h,
-        el('p', { class: 'vendor', text: p.vendor || '' }),
-        tiersNode(p.tiers, p.no_group_note, true),
-        el('div', { class: 'actions' }, [addButton(p.id, p.name), p.url ? el('span', null, [linkOut(p.url, T.official + ': ' + host(p.url))]) : null])
-      ]));
       var fil = p.filters || {};
       var stage = fil.release_maturity && STAGE_LABEL[fil.release_maturity.rating];
       var cost = fil.entry_cost && COST_LABEL[fil.entry_cost.rating];
+      var licence = (fil.open_source && OS_FIELD_LABEL[fil.open_source.rating]) || p.open_source || null;
+      // Vendor line: vendor name, then the official site (db-1.7.7: moved up from the actions row)
+      var vline = el('p', { class: 'vendor' }, [p.vendor ? el('span', { class: 'vname', text: p.vendor }) : null]);
+      if (p.url) vline.appendChild(el('span', { class: 'offsite' }, [p.vendor ? el('span', { class: 'sep', 'aria-hidden': 'true', text: ' · ' }) : null, linkOut(p.url, T.official + ': ' + host(p.url))]));
+      // Three labelled fact pills, always visible
+      var pills = el('ul', { class: 'factpills', 'aria-label': T.keyFacts });
+      [[T.entryCost, cost], [T.codeLicence, licence], [T.releaseStage, stage]].forEach(function (x) {
+        var v = x[1] || T.notVerified, nv = String(v).toLowerCase() === 'not verified';
+        pills.appendChild(el('li', { class: 'factpill' + (nv ? ' nv' : '') }, [el('span', { class: 'fp-label', text: x[0] + ':' }), ' ', el('span', { class: 'fp-val', text: v })]));
+      });
+      view.appendChild(el('div', { class: 'prod-head' }, [
+        h,
+        vline,
+        pills,
+        tiersNode(p.tiers, p.no_group_note, true),
+        el('div', { class: 'actions' }, [addButton(p.id, p.name)])
+      ]));
       var latest = p.latest_release_date ? (safeUrl(p.latest_release_source) ? el('span', null, [fmtDate(p.latest_release_date) + ' (', linkOut(p.latest_release_source, host(p.latest_release_source)), ')']) : fmtDate(p.latest_release_date)) : null;
       var dl = el('dl', { class: 'facts' }, [
-        factRow('Source', p.open_source === 'Not verified' ? el('span', { class: 'flag nv', text: T.notVerified }) : p.open_source),
+        factRow(T.codeLicence, p.open_source === 'Not verified' ? el('span', { class: 'flag nv', text: T.notVerified }) : p.open_source),
         factRow('Open or closed', nvAware(p.open_closed)),
         factRow('Licence', p.license),
         factRow('Hosting', p.hosting),
-        factRow('Entry cost', cost === 'Not verified' ? el('span', { class: 'flag nv', text: T.notVerified }) : cost),
+        factRow(T.entryCost, cost === 'Not verified' ? el('span', { class: 'flag nv', text: T.notVerified }) : cost),
         factRow('Entry price', p.entry_price),
         factRow('Pricing', p.pricing_model),
-        factRow('Release stage', stage),
+        factRow(T.releaseStage, stage),
         factRow('Latest dated release', latest),
         factRow('Release activity', p.release_cadence),
         factRow('Platforms', p.platforms),
@@ -551,11 +626,20 @@
         factRow('Features not verified', T.nvCount(p.n_not_verified || 0)),
         factRow('Checked on', fmtDate(p.verified_on))
       ].filter(Boolean));
-      view.appendChild(dl);
-      var fdetails = el('details', { class: 'factsbox' }, [el('summary', { text: T.details })]);
-      // wrap facts in a collapsed "Details" block
-      view.appendChild(fdetails);
-      fdetails.appendChild(dl);
+      // Product details (db-1.7.7): open by default at 1024px and wider; on smaller screens collapsed behind a
+      // full-width Show details / Hide details button (aria-expanded), not a small disclosure arrow.
+      var openNow = window.matchMedia('(min-width: 1024px)').matches;
+      var panel = el('div', { class: 'factspanel', id: 'facts-panel' }, [dl]);
+      panel.hidden = !openNow;
+      var dbtn = el('button', { type: 'button', class: 'btn outline detailsbtn', id: 'details-btn', 'aria-controls': 'facts-panel', 'aria-expanded': openNow ? 'true' : 'false', text: openNow ? T.hideDetails : T.showDetails });
+      dbtn.addEventListener('click', function () {
+        var open = dbtn.getAttribute('aria-expanded') !== 'true';
+        panel.hidden = !open;
+        dbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        dbtn.textContent = open ? T.hideDetails : T.showDetails;
+      });
+      view.appendChild(el('section', { class: 'factsbox', 'aria-labelledby': 'facts-title' }, [
+        el('div', { class: 'factshead' }, [el('h3', { id: 'facts-title', text: T.details }), dbtn]), panel]));
       if (p.conflict_of_interest) view.appendChild(el('p', { class: 'callout' }, [el('strong', { text: T.disclosure + ': ' }), p.conflict_of_interest]));
       var allSrc = el('button', { type: 'button', class: 'btn outline xsmall', text: T.expandAll, 'aria-pressed': 'false' });
       allSrc.addEventListener('click', function () {
@@ -574,7 +658,7 @@
       // Filter-only fields: shown with evidence, not rated.
       var fsec = el('section', { class: 'group', 'aria-labelledby': 'g-filters' });
       fsec.appendChild(el('h3', { id: 'g-filters', text: T.filterOnly }));
-      [['open_source', 'Source', OS_FIELD_LABEL], ['entry_cost', 'Entry cost', COST_LABEL], ['release_maturity', 'Release stage', STAGE_LABEL]].forEach(function (x) {
+      [['open_source', T.codeLicence, OS_FIELD_LABEL], ['entry_cost', T.entryCost, COST_LABEL], ['release_maturity', T.releaseStage, STAGE_LABEL]].forEach(function (x) {
         var fe = fil[x[0]]; if (!fe) return;
         var art = el('article', { class: 'feat' });
         art.appendChild(el('div', { class: 'feat-row' }, [
@@ -641,14 +725,15 @@
       var headRow = el('tr', null, [el('th', { scope: 'col', class: 'featcol', text: T.feature })]);
       r.products.forEach(function (p) {
         state.names[p.id] = p.name;
-        headRow.appendChild(el('th', { scope: 'col' }, [
+        // db-1.7.7: header cell content is a flex column so every Remove button sits on the same line at the bottom
+        headRow.appendChild(el('th', { scope: 'col' }, [el('div', { class: 'cmphead' }, [
           el('div', { class: 'pname' }, [el('a', { href: urlWith({ view: 'product', id: p.id }), 'data-nav': '1', text: p.name })]),
           el('div', { class: 'date', text: p.vendor || '' }),
           tiersNode(p.tiers, p.no_group_note, true),
-          el('div', null, [el('button', { type: 'button', class: 'btn outline xsmall', 'aria-label': T.remove + ': ' + p.name, text: T.remove, onclick: function () { toggleCompare(p.id); } })])
-        ]));
+          el('div', { class: 'cmpremove' }, [el('button', { type: 'button', class: 'btn outline xsmall', 'aria-label': T.remove + ': ' + p.name, text: T.remove, onclick: function () { toggleCompare(p.id); } })])
+        ])]));
       });
-      var table = el('table', { class: 'cmp' }, [el('caption', { class: 'vh', text: T.compareCaption }), el('thead', null, [headRow])]);
+      var table = el('table', { class: 'cmp cols-' + r.products.length, style: '--n:' + r.products.length }, [el('caption', { class: 'vh', text: T.compareCaption }), el('thead', null, [headRow])]);
       var tb = el('tbody');
       r.groups.forEach(function (g) {
         tb.appendChild(el('tr', { class: 'grp' }, [el('th', { scope: 'colgroup', colspan: String(r.products.length + 1) }, [el('span', { class: 'grplabel', text: g.name })])]));

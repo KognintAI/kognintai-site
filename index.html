@@ -35,7 +35,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     p{margin:0 auto;max-width:40em;font-size:1.125rem;color:#1F2937}
     .btns{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;margin-top:32px}
     .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#B45309;color:#fff;text-decoration:none;padding:18px 26px;border-radius:8px;font-weight:700;font-size:1.25rem}
-    @media (max-width:560px){.btns{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;gap:16px;width:100%;max-width:342px}.btn{font-size:1.1rem;padding:18px 16px}}
+    /* db-1.7.7 round (the owner 11:08): desktop one row of three equal buttons, AI Agent Guide first on the left as an
+       outlined button (brand orange border and text, white fill); phones keep the stack with the Guide on top, outlined too.
+       Every button has a 2px border (transparent on the filled ones) so the outlined one is exactly the same size. */
+    .btns{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row}
+    .btn{border:2px solid transparent;box-sizing:border-box}
+    .btn-guide{background:#fff;color:#1F2937;border-color:#B45309}
+    .btn-guide:hover{background:#FFF7ED}
+    .btn:focus-visible{outline:3px solid #1F2937;outline-offset:3px}
+    /* Mid widths (561-860px): the row of three stays, with tighter side padding and a slightly smaller font so
+       "Get SquadChart™" / "Get SquadAudit™" stay on one line (at 760px they wrapped to two lines). */
+    @media (min-width:600px) and (max-width:860px){.btns{display:grid;grid-auto-columns:auto;width:100%;max-width:720px;gap:12px}main{padding-left:24px;padding-right:24px}.btn{padding-left:10px;padding-right:10px;font-size:1.0625rem}}
+    @media (max-width:599.98px){main{padding-left:24px;padding-right:24px}.btns{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;gap:16px;width:100%;max-width:342px}.btn{font-size:1.1rem;padding:18px 16px}}
     .foot{margin-top:40px;font-size:.875rem;color:#4B5563}.foot a{color:#4B5563}
     .social{margin:12px 0 0;display:flex;justify-content:center;align-items:center;gap:4px}
     .social a{color:#000;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:6px;border-radius:4px;text-decoration:none}
@@ -71,6 +82,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1 style="margin:0"><img src="assets/kognintai-wordmark-light-bg-w800.png" width="712" height="188" alt="KognintAI"></h1>
     <p>Practical AI tools and common-sense guidance for teams and individuals.</p>
     <div class="btns">
+      <a class="btn btn-guide" href="agent-guide/">AI Agent Guide</a>
       <a class="btn" href="squadchart/">Get SquadChart™</a>
       <a class="btn" href="squadaudit/">Get SquadAudit™</a>
     </div>

@@ -469,3 +469,8 @@ body[data-view="compare"] .hero .lead,body[data-view="compare"] .hero .note{disp
 .cmpnote .nw{white-space:nowrap}
 /* Phones (4:06 PM): more room between the lines of the pick note. */
 @media (max-width:760.98px){.cmpnote{line-height:1.9}}
+/* Phones: the compare button stays on the left edge with the rest; its pick note is smaller, sits close under it, and keeps room between its lines. */
+@media (max-width:760.98px){
+  .prod-head>.actions{gap:6px}
+  .prod-head>.actions .cmpnote{font-size:.82rem;line-height:1.95}
+}

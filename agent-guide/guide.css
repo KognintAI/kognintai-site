@@ -434,9 +434,10 @@ body[data-view="product"] .hero .note{display:none}
    heading's line height unchanged. The only H1 that reads "AI Agent Guide™" is on the main Guide page. */
 .hero h1 .tm{font-size:.52em;vertical-align:super;line-height:0;position:relative;top:-0.1em}
 
-/* Product detail, all widths (the owner 3:10 PM): no fact pills (the same three facts are rows in Product details)
-   and no Add to compare button (the compare ribbon covers it). */
-.prod-head .factpills,.prod-head .actions{display:none}
+/* Product detail, all widths: no fact pills (the same three facts are rows in Product details; the owner 3:10 PM).
+   Add to compare is back under the name and the compare ribbon is hidden on the product view (the owner 3:43 PM). */
+.prod-head .factpills{display:none}
+body[data-view="product"] #tray{display:none}
 /* Mobile product detail (the owner 3:08 PM, phones only, under 761px): official site on its own line under the name
    and no outer frame around Product details. */
 @media (max-width:760.98px){
@@ -450,3 +451,12 @@ body[data-view="product"] .hero .note{display:none}
 @media (min-width:1024px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:761px) and (max-width:1023.98px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760.98px){.facts{grid-template-columns:1fr}}
+/* Desktop and tablet product detail (the owner 3:47 PM): Add to compare in the upper right, above the Details box and outside it; phones unchanged.
+   Show all sources gets more room below the Details box at all widths. */
+@media (min-width:761px){
+  .prod-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
+  .prod-head>*{grid-column:1}
+  .prod-head>.actions{grid-column:2;grid-row:1 / span 2;align-self:end;margin:0 0 0}
+  .prod-head>.actions .btn{white-space:nowrap}
+}
+.factsbox + .cmptools,.factsbox + .callout + .cmptools{margin-top:18px}

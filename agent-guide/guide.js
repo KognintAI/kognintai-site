@@ -506,6 +506,12 @@
         ? el('span', { class: 'btn outline small off', 'aria-disabled': 'true', text: T.next })
         : el('a', { class: 'btn outline small', href: urlWith({ page: r.page + 1 }), 'data-nav': '1', 'data-focus': 'status', text: T.next }));
       if (focus === 'status') { status.setAttribute('tabindex', '-1'); status.focus(); }
+      // Back to results (the owner 4:12 PM): land on the results bar (count and sort) at the top of the results table, not the filters.
+      if (focus === 'results') {
+        var bar = document.querySelector('.resultsbar');
+        status.setAttribute('tabindex', '-1'); status.focus({ preventScroll: true });
+        if (bar) window.scrollTo(0, Math.max(0, bar.getBoundingClientRect().top + window.pageYOffset - 8));
+      }
     }).catch(function (e) {
       if (my !== state.seq) return;
       clear(list); clear(pager);
@@ -575,7 +581,7 @@
     show('product');
     var view = $('product-view');
     clear(view);
-    var back = el('a', { class: 'back', href: urlWith({ view: null, id: null }), 'data-nav': '1', text: T.backResults });
+    var back = el('a', { class: 'back', href: urlWith({ view: null, id: null }), 'data-nav': '1', 'data-focus': 'results', text: T.backResults });
     view.appendChild(back);
     var st = el('p', { class: 'status', role: 'status', text: T.loading });
     view.appendChild(st);
@@ -713,7 +719,7 @@
     document.title = 'Compare | AI Agent Guide by KognintAI';
     var view = $('compare-view');
     clear(view);
-    view.appendChild(el('a', { class: 'back', href: urlWith({ view: null, id: null }), 'data-nav': '1', text: T.backResults }));
+    view.appendChild(el('a', { class: 'back', href: urlWith({ view: null, id: null }), 'data-nav': '1', 'data-focus': 'results', text: T.backResults }));
     var h = el('h2', { id: 'cmp-title', tabindex: '-1', text: T.compareTitle });
     view.appendChild(el('div', { class: 'prod-head' }, [h]));
     var picks = cmpList();
@@ -791,7 +797,7 @@
       if (n) {
         // Each part stays on one line (the owner 4:00 PM): the count, the back link, and "or Compare now".
         note.appendChild(el('span', { class: 'nw', text: (picks.indexOf(pid) >= 0 ? 'Added ' : 'Picked ') + T.trayCount(n) + '.' }));
-        if (n < MAX_COMPARE) { note.appendChild(document.createTextNode(' ')); note.appendChild(el('span', { class: 'nw' }, [el('a', { href: urlWith({ view: null, id: null }), 'data-nav': '1', text: 'Back to results to add another' }), n >= 2 ? '' : '.'])); }
+        if (n < MAX_COMPARE) { note.appendChild(document.createTextNode(' ')); note.appendChild(el('span', { class: 'nw' }, [el('a', { href: urlWith({ view: null, id: null }), 'data-nav': '1', 'data-focus': 'results', text: 'Back to results to add another' }), n >= 2 ? '' : '.'])); }
         if (n >= 2) { note.appendChild(document.createTextNode(' ')); note.appendChild(el('span', { class: 'nw' }, [n < MAX_COMPARE ? 'or ' : '', el('a', { href: urlWith({ view: 'compare', id: null }), 'data-nav': '1', text: 'Compare now' }), '.'])); }
       }
       note.hidden = !n;

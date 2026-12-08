@@ -605,25 +605,26 @@
         h,
         vline,
         pills,
-        tiersNode(p.tiers, p.no_group_note, true),
         el('div', { class: 'actions' }, [addButton(p.id, p.name)])
       ]));
       var latest = p.latest_release_date ? (safeUrl(p.latest_release_source) ? el('span', null, [fmtDate(p.latest_release_date) + ' (', linkOut(p.latest_release_source, host(p.latest_release_source)), ')']) : fmtDate(p.latest_release_date)) : null;
+      // Rows by theme at four columns (the owner 3:27 and 3:31 PM): group and tier with cost; licence and hosting; use; release and checking (tier row on top, 3:32 PM).
       var dl = el('dl', { class: 'facts' }, [
+        factRow(T.tierLead, tiersNode(p.tiers, p.no_group_note, true)),
+        factRow(T.entryCost, cost === 'Not verified' ? el('span', { class: 'flag nv', text: T.notVerified }) : cost),
+        factRow('Entry price', p.entry_price),
+        factRow('Pricing', p.pricing_model),
         factRow(T.codeLicence, p.open_source === 'Not verified' ? el('span', { class: 'flag nv', text: T.notVerified }) : p.open_source),
         factRow('Open or closed', nvAware(p.open_closed)),
         factRow('Licence', p.license),
         factRow('Hosting', p.hosting),
-        factRow(T.entryCost, cost === 'Not verified' ? el('span', { class: 'flag nv', text: T.notVerified }) : cost),
-        factRow('Entry price', p.entry_price),
-        factRow('Pricing', p.pricing_model),
-        factRow(T.releaseStage, stage),
-        factRow('Latest dated release', latest),
-        factRow('Release activity', p.release_cadence),
         factRow('Platforms', p.platforms),
         factRow('Channels', p.channels),
         factRow('Skill needed', p.skill_needed),
         factRow('Features not verified', T.nvCount(p.n_not_verified || 0)),
+        factRow(T.releaseStage, stage),
+        factRow('Latest dated release', latest),
+        factRow('Release activity', p.release_cadence),
         factRow('Checked on', fmtDate(p.verified_on))
       ].filter(Boolean));
       // Product details (db-1.7.7): open by default at 1024px and wider; on smaller screens collapsed behind a

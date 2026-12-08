@@ -32,7 +32,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <main id="main" class="doc" tabindex="-1">
 <p class="backguide"><a class="btn outline small" href="../">← Back to the Guide</a></p>
 <h1>About the AI Agent Guide</h1>
-<p>KognintAI LLC · Database version db-1.7.6 · Effective December 8, 2026</p>
+<p>KognintAI LLC · Database version db-1.7.7 · Effective December 8, 2026</p>
 <h2>What the Guide does</h2>
 <p>The AI Agent Guide™ by KognintAI lets you look up bot products and compare up to 4 of them side by side. It uses our database, which rates bot products on what their official public pages document. Drawn from each product's public docs as of the date checked. Not advice or a recommendation, so confirm the details with the vendor.</p>
 <h2>How products are rated</h2>
@@ -55,7 +55,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </ul>
 <h2>Tiers and ties</h2>
 <p>A product is compared only within each group it's in. <strong>There is no overall ranking.</strong></p>
-<p>Within a group, products with close feature coverage are grouped in a <strong>tier</strong> and shown as <strong>tied</strong>. The tie band is one feature. Tier 1 is the group's top scorer and any product within one feature of it. Each group has its own tiers, so compare tiers only within a group. We show tiers and ties instead of a single place in an order.</p>
+<p>Within a group, products with close feature coverage are grouped in a <strong>tier</strong> and shown as <strong>tied</strong>. The tie band is one feature. Tier 1 is the group's top scorer and any product within one feature of it. A product's tier can move when other products' scores change, even if its own score stays the same or moves the other way, so compare tiers only within one group and as of the date shown. We show tiers and ties instead of a single place in an order.</p>
 <p>Feature coverage tiers count documented features. They don't measure quality, and they don't say which product is best for you.</p>
 <p>For more detail, see <a href="../scoring/">How tier scoring works</a>.</p>
 <h2 id="accuracy">Accuracy: how to read the data</h2>
@@ -64,10 +64,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li><strong>Yes</strong>: the vendor's public pages document the feature.</li>
 <li><strong>Partial</strong>: they document it partly, or in a limited form.</li>
 <li><strong>No</strong>: the feature wasn't found on the pages we read, or the pages show the product doesn't have it. Each No carries a note that says which.</li>
-<li><strong>Not verified</strong>: we couldn't confirm it from the pages we read. It isn't a "no". The feature is left out when tiers are set.</li>
+<li><strong>Not verified</strong>: a vendor page that would show it wasn't opened or read, so we couldn't confirm it either way. It isn't a "no". The feature is left out when tiers are set.</li>
 </ul>
 <p><strong>Not found in docs.</strong> This label is on some No ratings. It means the feature wasn't found on the pages we read. It doesn't mean the product can't do it. The vendor may document it somewhere we didn't read, or add it later.</p>
-<p><strong>Rolling out as of &lt;date&gt;.</strong> A vendor page we saved says the feature itself is rolling out. We count it as documented (Yes), and the note says where and for whom, for example "not yet available on Enterprise teams". Beta, research preview, early access, waitlist and "coming soon" are counted as partial (Partial).</p>
+<p><strong>Rolling out as of &lt;date&gt;.</strong> A vendor page we saved says the feature itself is rolling out. We count it as documented (Yes), and the note says where and for whom, for example "not yet available on Enterprise teams". If the same page says the feature is rolling out in beta, it counts as partial (Partial).</p>
+<p><strong>Beta and preview.</strong> A feature offered only as a beta, research preview or early access is counted as partial (Partial). Where a feature is rated across several apps, channels or places, one offered only as a beta or preview doesn't count, and the feature is rated on the others. If that is the only one, the feature is Partial.</p>
+<p><strong>Feature lists.</strong> A bare feature word with no description of what it does, such as a plan table row that says only "Audit logs", counts only as partial (Partial). A Yes needs a vendor page that states what the feature does.</p>
+<p><strong>Plans.</strong> Each feature is rated by the best plan the vendor sells, and the note names the plan. A feature that needs a custom or enterprise contract is a Yes only if the vendor documents what it does.</p>
 <h3>As of a date</h3>
 <p>Each rating, quote and number in the Guide is as of the date shown with it and the database version shown on the page. Products are updated after that date, so some details may no longer be current.</p>
 <p>We do a full refresh every quarter, counted from the last refresh date, and between refreshes we re-check only the entries affected when something changes. A rating older than 120 days is shown as "Not verified".</p>

@@ -430,28 +430,28 @@ body[data-view="product"] .hero .note{display:none}
   body[data-view="product"] .wrap{padding-right:60px}
 }
 
-/* H1 trademark sign (the owner 11:13 AM): smaller (0.52em) and raised like a superscript; line-height 0 keeps the
+/* H1 trademark sign (11:13 AM): smaller (0.52em) and raised like a superscript; line-height 0 keeps the
    heading's line height unchanged. The only H1 that reads "AI Agent Guide™" is on the main Guide page. */
 .hero h1 .tm{font-size:.52em;vertical-align:super;line-height:0;position:relative;top:-0.1em}
 
-/* Product detail, all widths: no fact pills (the same three facts are rows in Product details; the owner 3:10 PM).
-   Add to compare is back under the name and the compare ribbon is hidden on the product view (the owner 3:43 PM). */
+/* Product detail, all widths: no fact pills (the same three facts are rows in Product details; 3:10 PM).
+   Add to compare is back under the name and the compare ribbon is hidden on the product view (3:43 PM). */
 .prod-head .factpills{display:none}
 body[data-view="product"] #tray{display:none}
-/* Mobile product detail (the owner 3:08 PM, phones only, under 761px): official site on its own line under the name
+/* Mobile product detail (3:08 PM, phones only, under 761px): official site on its own line under the name
    and no outer frame around Product details. */
 @media (max-width:760.98px){
   .prod-head .vendor .offsite{display:block}
   .prod-head .vendor .sep{display:none}
   .factsbox{border:0;border-radius:0;padding:0}
 }
-/* Product details (the owner 3:27 PM): four columns from 1024px so each theme sits on one row (licence and hosting;
+/* Product details (3:27 PM): four columns from 1024px so each theme sits on one row (licence and hosting;
    cost; release and checking; use), two columns on tablets, one on phones. The group and tier tag sits in the
    cost row, left of Entry cost (3:31 PM). */
 @media (min-width:1024px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:761px) and (max-width:1023.98px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760.98px){.facts{grid-template-columns:1fr}}
-/* Desktop and tablet product detail (the owner 3:47 PM): Add to compare in the upper right, above the Details box and outside it; phones unchanged.
+/* Desktop and tablet product detail (3:47 PM): Add to compare in the upper right, above the Details box and outside it; phones unchanged.
    Show all sources gets more room below the Details box at all widths. */
 @media (min-width:761px){
   .prod-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
@@ -460,12 +460,12 @@ body[data-view="product"] #tray{display:none}
   .prod-head>.actions .btn{white-space:nowrap}
 }
 .factsbox + .cmptools,.factsbox + .callout + .cmptools{margin-top:18px}
-/* Compare view (the owner 3:55 PM): no intro line or disclaimer note under the title, the same as the product view. */
+/* Compare view (3:55 PM): no intro line or disclaimer note under the title, the same as the product view. */
 body[data-view="compare"] .hero .lead,body[data-view="compare"] .hero .note{display:none}
-/* Product detail pick note (the owner 3:58 PM): under Add to compare, right-aligned from 761px up. */
+/* Product detail pick note (3:58 PM): under Add to compare, right-aligned from 761px up. */
 .cmpnote{margin:0;font-size:.88rem;color:var(--muted);flex-basis:100%}
 .cmpnote[hidden]{display:none}
 @media (min-width:761px){.prod-head>.actions{flex-direction:column;align-items:flex-end;gap:6px}.prod-head>.actions .cmpnote{text-align:right;flex-basis:auto;white-space:nowrap}}
 .cmpnote .nw{white-space:nowrap}
-/* Phones (the owner 4:06 PM): more room between the lines of the pick note. */
+/* Phones (4:06 PM): more room between the lines of the pick note. */
 @media (max-width:760.98px){.cmpnote{line-height:1.9}}

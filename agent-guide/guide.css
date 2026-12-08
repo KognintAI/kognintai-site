@@ -438,11 +438,9 @@ body[data-view="product"] .hero .note{display:none}
    Add to compare is back under the name and the compare ribbon is hidden on the product view (3:43 PM). */
 .prod-head .factpills{display:none}
 body[data-view="product"] #tray{display:none}
-/* Mobile product detail (3:08 PM, phones only, under 761px): official site on its own line under the name
+/* Mobile product detail (phones only, under 761px): the site link stays on the vendor line, as on desktop,
    and no outer frame around Product details. */
 @media (max-width:760.98px){
-  .prod-head .vendor .offsite{display:block}
-  .prod-head .vendor .sep{display:none}
   .factsbox{border:0;border-radius:0;padding:0}
 }
 /* Product details (3:27 PM): four columns from 1024px so each theme sits on one row (licence and hosting;

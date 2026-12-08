@@ -38,7 +38,7 @@
     tierLead: 'Feature coverage',
     tierNone: 'Not in a group',
     tied: 'tied',
-    official: 'Official site',
+    official: 'Site',
     opensNew: '(opens in a new tab)',
     source: 'Source',
     verified: 'Verified',

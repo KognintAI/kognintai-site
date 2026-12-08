@@ -212,7 +212,7 @@ footer.site .copy{font-size:.8125rem;margin:8px 0 0}
   table.list .c-cmp{top:8px;right:4px}
 }
 
-/* v3: on phones the Product group filter takes the full row so "Team & enterprise" is not cut off */
+/* v3: on phones the Product group filter takes the full row so "Team & Enterprise" is not cut off */
 @media (max-width:480px){
   .filters .field:first-of-type{grid-column:1 / -1}
 }
@@ -295,3 +295,53 @@ footer.site .copy{font-size:.8125rem;margin:8px 0 0}
 /* v3.2: "Not in a group" note for products in no product group (slate, not orange) */
 .nogroup-note{display:inline-block;margin:2px 0 2px 8px;vertical-align:middle;font-size:.82rem;color:var(--muted);line-height:1.4}
 table.cmp thead th .nogroup-note{font-weight:400}
+
+/* tier explainer (Dec 8, 2026): short tier line above the group results, and the scoring page table */
+.tierexplain{margin:16px 0 0;font-size:.92rem;color:var(--ink)}
+.tierexplain p{margin:0}
+.doc .formula{padding:8px 12px;background:var(--bg2);border-left:4px solid #D1D5DB}
+.doc table.tierdemo, .doc .tierdemo table{width:100%}
+.doc .tierdemo{margin:12px 0}
+.doc .tierdemo caption{text-align:left;font-size:.9rem;color:var(--muted);margin:0 0 6px;caption-side:top}
+.doc .tierdemo th[scope=row]{font-weight:600}
+@media (max-width:480px){
+  .doc .tierdemo th,.doc .tierdemo td{padding:6px 5px;font-size:.85rem;overflow-wrap:normal;word-break:normal;hyphens:none}
+  .doc .tierdemo th:first-child,.doc .tierdemo td:first-child,.doc .tierdemo tbody th{white-space:nowrap}
+}
+
+/* Compare table on phones and small tablets: sideways-scrolling table, sticky Feature column, fixed-width product columns. */
+@media (max-width: 760px) {
+  .cmpwrap{position:relative}
+  table.cmp{font-size:.9rem;width:max-content;min-width:100%}
+  table.cmp th,table.cmp td{padding:8px}
+  table.cmp .featcol{width:120px;min-width:120px;max-width:120px;font-size:.875rem;overflow-wrap:break-word}
+  table.cmp thead th:not(.featcol){width:118px;min-width:118px;max-width:118px}
+  table.cmp tbody td{width:118px;min-width:118px;max-width:118px}
+  table.cmp thead th .pname{font-size:1rem;overflow-wrap:anywhere}
+  table.cmp thead th .date{font-size:.875rem}
+  table.cmp thead th .tchip{font-size:.875rem}
+  table.cmp thead th .btn{font-size:.875rem}
+  table.cmp .badge{font-size:.875rem;padding:2px 8px}
+  table.cmp .flag{font-size:.875rem}
+  table.cmp td .srcbox>summary{font-size:.875rem}
+  table.cmp .note,table.cmp .src,table.cmp .date{font-size:.875rem}
+  table.cmp .note,table.cmp .src blockquote,table.cmp .src li{overflow-wrap:anywhere}
+  table.cmp .src a{overflow-wrap:anywhere}
+  table.cmp tr.grp th{padding:7px 8px}
+}
+/* Swipe hint (Dec 8, 2026): phones only, shown when 3 or more products are compared. */
+@media (max-width: 760px) {
+  .cmpwrap:has(table.cmp thead tr > :nth-child(4))::before{content:"Swipe sideways to see more products";display:block;position:sticky;left:0;width:max-content;max-width:100%;padding:6px 8px;font-size:.875rem;color:var(--muted)}
+}
+
+/* Results sort (Dec 8, 2026): "Sort by" select on the right of the results count, above the results table. */
+.resultsbar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:0 0 8px}
+.resultsbar .status.count{margin:0}
+.sortfield{display:flex;align-items:center;gap:8px;margin-left:auto}
+.sortfield label{font-weight:600;font-size:.85rem;color:var(--ink);white-space:nowrap}
+.sortfield select{width:auto;min-width:150px}
+
+/* tier filter (Dec 8, 2026): six filter fields plus Clear filters on wide screens */
+@media (min-width:1240px){
+  .filters{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) minmax(0,1.25fr) auto}
+}

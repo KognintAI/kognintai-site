@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PGG2PVJG');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How tier scoring works | AI Agent Guide by KognintAI</title>
+  <link rel="canonical" href="https://kognintai.com/agent-guide/scoring/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/icon-512.png">
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PGG2PVJG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap" style="padding-bottom:48px">
+    <header class="top">
+      <a class="brand" href="../../" aria-label="KognintAI home"><img src="../../assets/kognintai-wordmark-light-bg-w800.png" width="712" height="188" alt="KognintAI"></a>
+      <nav aria-label="Site"><a href="../../">Home</a><a href="../" aria-current="page">Agent Guide</a></nav>
+    </header>
+    <main id="main" class="doc" tabindex="-1">
+<h1>How tier scoring works</h1>
+<p>KognintAI LLC · Database version db-1.7.5</p>
+<p>Drawn from each product's public docs as of the date checked. Not advice or a recommendation, so confirm the details with the vendor.</p>
+
+<h2>What's rated</h2>
+<p>Each product in the AI Agent Guide™ by KognintAI is rated on 24 features, grouped into five areas:</p>
+<ul>
+<li>Autonomy &amp; core capabilities (9 features)</li>
+<li>Models &amp; extensibility (3 features)</li>
+<li>Access &amp; collaboration (3 features)</li>
+<li>Security, privacy &amp; governance (6 features)</li>
+<li>Transparency &amp; onboarding (3 features)</li>
+</ul>
+<p>For each feature, the product is marked from the vendor's public docs:</p>
+<ul>
+<li><strong>Yes</strong>: the vendor's public pages document the feature.</li>
+<li><strong>Partial</strong>: they document it partly, or in a limited form.</li>
+<li><strong>No</strong>: the feature wasn't found on the pages we read, or the pages show the product doesn't have it.</li>
+<li><strong>Not verified</strong>: the pages we read couldn't confirm it.</li>
+</ul>
+
+<h2>The score</h2>
+<p>The score is the share of the features that apply to the product that its public docs cover, with Partial counted as half:</p>
+<p class="formula">(Yes + 0.5 × Partial) ÷ (features that apply − not verified), shown as a percentage.</p>
+<p>Features marked Not verified are left out of the score. A few features don't apply in some groups, and those are left out too. For example, Self-hostable doesn't apply in Platform-native, and Teams &amp; orgs, Enterprise governance and Audit logs don't apply in Personal. So Platform-native uses 23 features and Personal uses 21; Team and Open-source use all 24.</p>
+
+<h2>Product groups</h2>
+<p>Products are placed in one or more of four groups, so each product is compared with similar products:</p>
+<ul>
+<li><strong>Platform-native</strong>: an agent that is a named mode, feature or edition of a larger platform or suite from the same vendor.</li>
+<li><strong>Team</strong>: sold to teams or organizations as a workplace agent platform.</li>
+<li><strong>Open-source</strong>: software you mainly run yourself, on your machine or your server, usually from a public repo.</li>
+<li><strong>Personal</strong>: a finished assistant sold mainly to an individual for their own work or life.</li>
+</ul>
+<p>Some products fit two groups. For example, an open-source product can also be sold to teams as a workplace platform. Those products are in both groups and are compared in each. Today the Guide has 81 products, and 16 of them are in two groups.</p>
+
+<h2>Tiers</h2>
+<p>Within a group, products are put into tiers by score. The tie band is one full feature. In score points, one feature is about 4.2 points in Team and Open-source, 4.3 points in Platform-native and 4.8 points in Personal, because those groups use different numbers of features.</p>
+<p>The top-scoring product and every product within one tie band of it are Tier 1. The highest product left over starts Tier 2, and the same step repeats for the tiers after that.</p>
+<p>Groups have different numbers of tiers. Today, Platform-native has 4 tiers, Team has 6, Open-source has 8 and Personal has 7. The Guide shows no single rank.</p>
+<p>They don't measure quality, and they don't say which product is best for you.</p>
+
+<div class="tablewrap tierdemo">
+<table>
+<caption>Made-up example: how tiers are set in one group. The tie band is one feature.</caption>
+<thead>
+<tr><th scope="col">Product</th><th scope="col">Score</th><th scope="col">Gap to the current tier's top</th><th scope="col">Tier</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Example A</th><td>90</td><td>0 (top)</td><td>1</td></tr>
+<tr><th scope="row">Example B</th><td>87</td><td>3, within one feature</td><td>1</td></tr>
+<tr><th scope="row">Example C</th><td>81</td><td>9, so it starts a new tier</td><td>2</td></tr>
+<tr><th scope="row">Example D</th><td>78</td><td>3 from C</td><td>2</td></tr>
+<tr><th scope="row">Example E</th><td>70</td><td>11 from C, so it starts a new tier</td><td>3</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Filters and freshness</h2>
+<p>Three more features are shown only as filters: Open source, Entry cost and Release stage. They don't change the score.</p>
+<ul>
+<li><strong>Open source</strong>: open source (an OSI-approved licence), source-available or mixed licensing, closed, or Not verified.</li>
+<li><strong>Entry cost</strong>: <strong>Free option</strong> (an ongoing free plan, or free self-hosting), <strong>Free trial</strong> (no ongoing free plan, but a free trial or one-time free credits), <strong>Paid only</strong> (no free plan and no free trial) or <strong>Not verified</strong> (the saved pages don't clearly show which applies).</li>
+<li><strong>Release stage</strong>: Generally available, or Beta or preview.</li>
+</ul>
+<p>Each product shows the date it was checked. We do a full refresh every quarter, counted from the last refresh date, and between refreshes we re-check only the entries affected when something changes.</p>
+<p>See also: <a href="../accuracy/">Accuracy</a> · <a href="../about/">About</a></p>
+</main>
+    <footer class="site">
+      <p class="links"><a href="../">Agent Guide</a> · <a href="../about/">About</a> · <a href="../accuracy/">Accuracy</a> · <a href="../corrections/">Corrections</a> · <a href="../terms/">Terms</a> · <a href="../trademarks/">Trademarks</a> · <a href="../../privacy/">Privacy</a></p>
+      <p class="copy">© 2026 KognintAI LLC · <a href="../../">Home</a> · <a href="mailto:info@kognintai.com">info@kognintai.com</a></p>
+    </footer>
+  </div>
+</body>
+</html>

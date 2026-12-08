@@ -71,9 +71,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <select id="seg" name="seg">
                   <option value="">All groups</option>
                   <option value="suite">Platform-native</option>
-                  <option value="team">Team &amp; enterprise</option>
+                  <option value="team">Team &amp; Enterprise</option>
                   <option value="oss">Open-source</option>
-                  <option value="consumer">Consumer</option>
+                  <option value="consumer">Personal</option>
                 </select>
               </div>
               <div class="field">
@@ -81,8 +81,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <select id="cost" name="cost">
                   <option value="">Any</option>
                   <option value="free">Free option</option>
-                  <option value="low">Free trial, or paid up to $30/mo</option>
-                  <option value="higher">Other paid only</option>
+                  <option value="trial">Free trial</option>
+                  <option value="paid">Paid only</option>
                   <option value="nv">Not verified</option>
                 </select>
               </div>
@@ -113,6 +113,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <option value="beta">Beta or preview</option>
                 </select>
               </div>
+              <div class="field">
+                <label for="tier">Tier</label>
+                <select id="tier" name="tier">
+                  <option value="">Any tier</option>
+                  <option value="1">Tier 1 only</option>
+                  <option value="2">Tier 2 or better</option>
+                  <option value="3">Tier 3 or better</option>
+                </select>
+              </div>
               <div class="field clearfield">
                 <button class="btn outline small" type="button" id="clear">Clear filters</button>
               </div>
@@ -132,6 +141,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
+        <div class="tierexplain" id="tier-explain">
+          <p>Tiers group products whose feature scores are within one feature of each other. Tier 1 is the group's top scorer and any product within one feature of it. Each group has its own tiers, so compare tiers only within a group. <a href="scoring/">How tier scoring works</a></p>
+        </div>
+
         <section class="poolbox" id="poolbox" aria-labelledby="pool-title">
           <div class="poolhead">
             <h2 id="pool-title" class="pooltitle">Products by group</h2>
@@ -141,7 +154,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="poolnote" id="pool-note">Some products are in two groups, so the bars can add up to more than the total. Pick a bar to filter by that group.</p>
         </section>
 
-        <p id="status" class="status count" role="status" aria-live="polite"></p>
+        <div class="resultsbar">
+          <p id="status" class="status count" role="status" aria-live="polite"></p>
+          <div class="sortfield">
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+              <option value="tier">Tier</option>
+              <option value="name">Name A to Z</option>
+              <option value="checked">Last checked</option>
+            </select>
+          </div>
+        </div>
         <div class="tablewrap listwrap" role="region" aria-label="Results" tabindex="0">
           <table class="list" id="results-table">
             <thead>
@@ -173,11 +196,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li><strong>N</strong>: the feature wasn't found on the pages we read, or the pages show the product doesn't have it;</li>
             <li><strong>Not verified</strong>: we couldn't confirm it from the pages we read.</li>
           </ul>
-          <p>Tiers and ties describe documented-feature coverage within one segment. They aren't a quality ranking, and they don't say which product is better for you.</p>
+          <p>Tiers compare what share of the rated features that apply each product's public docs cover, only against other products in the same group. They don't measure quality, and they don't say which product is best for you.</p>
         </section>
         <section aria-labelledby="fix">
-          <h2 id="fix">Request a correction</h2>
-          <p>If you see a mistake in the Guide, tell us at <a href="mailto:info@kognintai.com?subject=Correction">info@kognintai.com</a>. Please include the product, the item or field, what the Guide shows now, and a public source that shows the mistake, if you have one.</p>
+          <h2 id="fix">Help keep the AI Agent Guide™ by KognintAI accurate</h2>
+          <p>Whether you're a user or a vendor, the <a href="corrections/">Corrections</a> page shows how to submit a request.</p>
           <p>If you want to send a legal notice, please send it to <a href="mailto:info@kognintai.com?subject=Legal%20notice">info@kognintai.com</a> (subject line: Legal notice).</p>
         </section>
       </div>

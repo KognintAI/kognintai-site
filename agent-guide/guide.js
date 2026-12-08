@@ -70,6 +70,7 @@
     poolOverlap: 'Some products are in two groups, so the bars can add up to more than the total.',
     poolNoGroup: function (n) { return n === 1 ? '1 product is in no group.' : n + ' products are in no group.'; },
     poolPickBar: 'Pick a bar to filter by that group.',
+    poolShowAll: 'Show all groups',
     poolCount: function (n) { return n === 1 ? '1 product' : n + ' products'; },
     poolPick: 'Filter by this group',
     poolActive: 'Group filter on; pick again to clear it',
@@ -79,16 +80,19 @@
   // Cell labels (placeholders for Plan). N splits into "Not found" (not found in docs) and "No".
   var RATING_WORD = { 'Y': 'Yes', 'P': 'Partial', 'N': 'No', 'not verified': 'Not verified' };
   var SEG_OK = ['suite', 'team', 'oss', 'consumer']; // product group filter values
-  var SEG_SHORT_BY_KEY = { suite: 'Platform-native', team: 'Team & enterprise', oss: 'Open-source', consumer: 'Consumer' };
+  var SEG_SHORT_BY_KEY = { suite: 'Platform-native', team: 'Team & Enterprise', oss: 'Open-source', consumer: 'Personal' };
   var MAX_FEATS = 8; // most features that can be ticked at once
   var FEAT_ID_RE = /^I\d{2}$/;
   var SEG_SHORT = {
     'Platform-native agents': 'Platform-native',
-    'Team & enterprise agent platform': 'Team & enterprise',
+    'Team & enterprise agent platform': 'Team & Enterprise',
     'Open-source / self-hosted agent': 'Open-source',
-    'Consumer / personal assistant': 'Consumer'
+    'Personal assistant': 'Personal',
+    'Consumer / personal assistant': 'Personal'  // older name, kept so a not-yet-updated API still shows the new label
   };
-  var COST_LABEL = { 'Y': 'Free option', 'P': 'Free trial, or paid up to $30/mo', 'N': 'Other paid only', 'not verified': 'Not verified' };
+  var COST_LABEL = { 'Y': 'Free option', 'P': 'Free trial', 'N': 'Paid only', 'not verified': 'Not verified' };
+  var COST_OK = ['free', 'trial', 'paid', 'nv']; // entry cost filter values; older links used low (now trial) and higher (now paid)
+  var COST_OLD = { low: 'trial', higher: 'paid' };
   var STAGE_LABEL = { 'Y': 'Generally available', 'P': 'Beta or preview', 'N': 'Abandoned' };
   var OS_FIELD_LABEL = { 'Y': 'Open source (OSI licence)', 'P': 'Source-available or mixed', 'N': 'Closed', 'not verified': 'Not verified' };
 
@@ -125,7 +129,14 @@
     });
     return out;
   }
+  function costParam(p) { var v = (p || params()).get('cost'); v = COST_OLD[v] || v; return COST_OK.indexOf(v) >= 0 ? v : ''; }
   function segParam(p) { var v = (p || params()).get('seg'); return SEG_OK.indexOf(v) >= 0 ? v : ''; }
+  // Results sort (?sort=tier|name|checked). Tier is the default, so it is left out of the URL.
+  var SORT_OK = ['tier', 'name', 'checked'];
+  function sortParam(p) { var v = (p || params()).get('sort'); return SORT_OK.indexOf(v) >= 0 ? v : 'tier'; }
+  // Tier filter (?tier=1|2|3: Tier 1 only, Tier 2 or better, Tier 3 or better). Any tier is the default and is left out of the URL.
+  var TIER_OK = ['1', '2', '3'];
+  function tierParam(p) { var v = (p || params()).get('tier'); return TIER_OK.indexOf(v) >= 0 ? v : ''; }
   function featName(id) {
     var name = id;
     if (state.meta) state.meta.groups.forEach(function (g) { g.features.forEach(function (f) { if (f.id === id) name = f.name; }); });
@@ -179,6 +190,22 @@
     var reason = m ? m[1] : (note || '');
     return reason ? reason.charAt(0).toUpperCase() + reason.slice(1) + (/[.!?]$/.test(reason) ? '' : '.') : '';
   }
+  function groupTierCount(t) {
+    // tier_count on the tier itself (API change); otherwise group_tier_counts from /api/meta, if present
+    if (typeof t.tier_count === 'number' && t.tier_count > 0) return t.tier_count;
+    var m = state.meta && state.meta.group_tier_counts;
+    if (!m) return null;
+    var n = (t.segment_key && m[t.segment_key]) || null;
+    return typeof n === 'number' && n > 0 ? n : null;
+  }
+  function tierTip(t) {
+    // tooltip text, e.g. the tier number, the group's tier count and the group's short name
+    var n = groupTierCount(t);
+    if (!n || typeof t.tier !== 'number') return '';
+    var gname = (SEG_SHORT[t.segment] || SEG_SHORT_BY_KEY[t.segment_key] || t.segment);
+    if (gname === 'Team & Enterprise') gname = 'Team';
+    return 'Tier ' + t.tier + ' of ' + n + ' in ' + gname + ', by feature coverage';
+  }
   function tiersNode(tiers, noGroupNote, withReason) {
     var p = el('span', { class: 'tiers' });
     p.appendChild(el('span', { class: 'vh', text: T.tierLead + ': ' }));
@@ -190,7 +217,14 @@
       return p;
     }
     tiers.forEach(function (t) {
-      p.appendChild(el('span', { class: 'tchip', text: (SEG_SHORT[t.segment] || t.segment) + ' · Tier ' + t.tier + (t.tied ? ' (' + T.tied + ')' : '') }));
+      var chip = el('span', { class: 'tchip', text: (SEG_SHORT[t.segment] || t.segment) + ' · Tier ' + t.tier + (t.tied ? ' (' + T.tied + ')' : '') });
+      var tip = tierTip(t);
+      if (tip) {
+        // title for mouse hover; visually hidden text so screen readers and touch users' assistive tech get the same words
+        chip.setAttribute('title', tip);
+        chip.appendChild(el('span', { class: 'vh', text: ' (' + tip + ')' }));
+      }
+      p.appendChild(chip);
     });
     return p;
   }
@@ -276,7 +310,10 @@
   function syncForm(p) {
     $('q').value = p.get('q') || '';
     $('seg').value = segParam(p);
-    ['os', 'cost', 'stage'].forEach(function (k) { $(k).value = p.get(k) || ''; });
+    $('cost').value = costParam(p);
+    ['os', 'stage'].forEach(function (k) { $(k).value = p.get(k) || ''; });
+    $('sort').value = sortParam(p);
+    $('tier').value = tierParam(p);
     var feats = featList(p);
     document.querySelectorAll('#featgroups input[type=checkbox]').forEach(function (cb) {
       cb.checked = feats.indexOf(cb.value) >= 0;
@@ -332,6 +369,12 @@
     $('pool-total').textContent = T.poolTotal(r.pool_total);
     var nogroup = typeof r.pool_total === 'number' ? r.pool_total - (typeof r.pool_grouped === 'number' ? r.pool_grouped : r.pool_total) : 0;
     $('pool-note').textContent = T.poolOverlap + (nogroup > 0 ? ' ' + T.poolNoGroup(nogroup) : '') + ' ' + T.poolPickBar;
+    var oldAll = document.getElementById('pool-showall'); if (oldAll) oldAll.parentNode.removeChild(oldAll);
+    if (active) {
+      var allBtn = el('button', { type: 'button', id: 'pool-showall', class: 'btn outline small', text: T.poolShowAll });
+      allBtn.addEventListener('click', function () { go({ seg: null, page: null, view: null, id: null }, { focus: false }); });
+      ul.parentNode.insertBefore(allBtn, ul.nextSibling);
+    }
     counts.forEach(function (c) {
       var label = SEG_SHORT_BY_KEY[c.key] || c.name;
       var isActive = active === c.key;
@@ -364,7 +407,7 @@
     var status = $('status'), list = $('results'), pager = $('pager');
     status.textContent = T.loading;
     var feats = featList(p);
-    var qs = { q: p.get('q'), seg: segParam(p), os: p.get('os'), cost: p.get('cost'), stage: p.get('stage'), feat: feats.join(','), level: feats.length && p.get('level') === 'yp' ? 'yp' : '', page: p.get('page') };
+    var qs = { q: p.get('q'), seg: segParam(p), os: p.get('os'), cost: costParam(p) || null, stage: p.get('stage'), feat: feats.join(','), level: feats.length && p.get('level') === 'yp' ? 'yp' : '', page: p.get('page'), sort: sortParam(p) === 'tier' ? '' : sortParam(p), tier: tierParam(p) };
     updateFilterCount(p);
     api('/api/search', qs).then(function (r) {
       if (my !== state.seq) return;
@@ -398,7 +441,7 @@
     });
   }
   function updateFilterCount(p) {
-    var n = ['q', 'seg', 'os', 'cost', 'stage', 'feat'].filter(function (k) { return k === 'feat' ? featList(p).length > 0 : k === 'seg' ? !!segParam(p) : !!p.get(k); }).length;
+    var n = ['q', 'seg', 'os', 'cost', 'stage', 'tier', 'feat'].filter(function (k) { return k === 'feat' ? featList(p).length > 0 : k === 'seg' ? !!segParam(p) : k === 'cost' ? !!costParam(p) : k === 'tier' ? !!tierParam(p) : !!p.get(k); }).length;
     var fc = $('filters-count');
     fc.hidden = n === 0;
     fc.textContent = n ? T.filtersN(n) : '';
@@ -649,16 +692,20 @@
   // ---------- events ----------
   function submitSearch() {
     go({
-      q: $('q').value.trim(), seg: $('seg').value, os: $('os').value, cost: $('cost').value, stage: $('stage').value,
+      q: $('q').value.trim(), seg: $('seg').value, os: $('os').value, cost: $('cost').value, stage: $('stage').value, tier: $('tier').value,
       group: null, feat: featList().join(','), level: featList().length && $('level').value === 'yp' ? 'yp' : null,
       page: null, view: null, id: null
     }, { focus: false });
   }
   function init() {
     $('search-form').addEventListener('submit', function (e) { e.preventDefault(); submitSearch(); });
-    ['seg', 'os', 'cost', 'stage', 'level'].forEach(function (k) { $(k).addEventListener('change', submitSearch); });
+    ['seg', 'os', 'cost', 'stage', 'tier', 'level'].forEach(function (k) { $(k).addEventListener('change', submitSearch); });
+    $('sort').addEventListener('change', function () {
+      var v = $('sort').value;
+      go({ sort: v === 'tier' ? null : v, page: null, view: null, id: null }, { focus: false });
+    });
     $('clear').addEventListener('click', function () {
-      go({ q: null, seg: null, os: null, cost: null, stage: null, group: null, feat: null, level: null, page: null }, { focus: false });
+      go({ q: null, seg: null, os: null, cost: null, stage: null, tier: null, group: null, feat: null, level: null, page: null }, { focus: false });
       $('q').focus();
     });
     $('tray-go').addEventListener('click', function (e) {
@@ -666,7 +713,7 @@
       if (cmpList().length < 2) return;
       go({ view: 'compare', id: null });
     });
-    $('tray-clear').addEventListener('click', function () { go({ cmp: null }, { replace: true, focus: false }); });
+    $('tray-clear').addEventListener('click', function () { var inCmp = params().get('view') === 'compare'; go(inCmp ? { cmp: null, view: null, id: null } : { cmp: null }, { replace: !inCmp, focus: false }); });
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-nav]');
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;

@@ -72,7 +72,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <option value="">All groups</option>
                   <option value="suite">Platform-native</option>
                   <option value="team">Team &amp; Enterprise</option>
-                  <option value="oss">Open-source</option>
                   <option value="consumer">Personal</option>
                 </select>
               </div>
@@ -87,11 +86,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </select>
               </div>
               <div class="field">
-                <label for="os">Open source</label>
+                <label for="os">Source</label>
                 <select id="os" name="os">
                   <option value="">Any</option>
-                  <option value="yes">Yes</option>
-                  <option value="no">No</option>
+                  <option value="osi">Open source (OSI licence)</option>
+                  <option value="mixed">Source-available or mixed</option>
+                  <option value="closed">Closed</option>
                   <option value="nv">Not verified</option>
                 </select>
               </div>
@@ -135,14 +135,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="levelrow" id="levelrow">
             <label class="levellabel" for="level">Feature must be</label>
             <select id="level" name="level">
-              <option value="y">Documented</option>
               <option value="yp">Documented or partly</option>
+              <option value="y">Documented only</option>
             </select>
           </div>
-        </div>
-
-        <div class="tierexplain" id="tier-explain">
-          <p>Tiers group products whose feature scores are within one feature of each other. Tier 1 is the group's top scorer and any product within one feature of it. Each group has its own tiers, so compare tiers only within a group. <a href="scoring/">How tier scoring works</a></p>
         </div>
 
         <section class="poolbox" id="poolbox" aria-labelledby="pool-title">
@@ -161,6 +157,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <select id="sort" name="sort">
               <option value="tier">Tier</option>
               <option value="name">Name A to Z</option>
+              <option value="name-desc">Name Z to A</option>
               <option value="checked">Last checked</option>
             </select>
           </div>
@@ -196,7 +193,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li><strong>N</strong>: the feature wasn't found on the pages we read, or the pages show the product doesn't have it;</li>
             <li><strong>Not verified</strong>: we couldn't confirm it from the pages we read.</li>
           </ul>
-          <p>Tiers compare what share of the rated features that apply each product's public docs cover, only against other products in the same group. They don't measure quality, and they don't say which product is best for you.</p>
+          <p id="tier-explain">Tiers group products whose feature scores are within one feature of each other. Tier 1 is the group's top scorer and any product within one feature of it. Each group has its own tiers, so compare tiers only within a group. <a href="scoring/">How tier scoring works</a></p>
         </section>
         <section aria-labelledby="fix">
           <h2 id="fix">Help keep the AI Agent Guide™ by KognintAI accurate</h2>
@@ -204,7 +201,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>If you want to send a legal notice, please send it to <a href="mailto:info@kognintai.com?subject=Legal%20notice">info@kognintai.com</a> (subject line: Legal notice).</p>
         </section>
       </div>
-      <p class="links"><a href="about/">About</a> · <a href="accuracy/">Accuracy</a> · <a href="corrections/">Corrections</a> · <a href="terms/">Terms</a> · <a href="trademarks/">Trademarks</a> · <a href="../privacy/">Privacy</a></p>
+      <p class="links"><a href="about/">About</a> · <a href="accuracy/">Accuracy</a> · <a href="scoring/">Tier scoring</a> · <a href="corrections/">Corrections</a> · <a href="terms/">Terms</a> · <a href="trademarks/">Trademarks</a> · <a href="../privacy/">Privacy</a></p>
       <p class="copy">© 2026 KognintAI LLC · <a href="../">Home</a> · <a href="mailto:info@kognintai.com">info@kognintai.com</a></p>
     </footer>
   </div>

@@ -94,8 +94,12 @@ table.list thead .c-cmp{text-align:right}
 .group{margin:22px 0 0}
 .group h3{font-size:1.1rem;margin:0 0 6px;padding:6px 0;border-bottom:2px solid var(--line);color:var(--ink-strong)}
 .feat{border-bottom:1px solid var(--line);padding:9px 4px}
-.feat-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 14px;align-items:center}
-.ratingcol{display:flex}
+/* Pill then field name. Flex-wrap, not a fixed grid column: a long pill (e.g. "Source-available or mixed") widens
+   its own column, and when the row is too narrow the field name drops below the pill instead of running under it. */
+.feat-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.ratingcol{display:flex;flex:0 0 auto;min-width:112px;max-width:100%}
+.feat-row>h4{flex:1 1 9em;min-width:0;overflow-wrap:anywhere}
+.ratingcol .badge{max-width:100%;white-space:normal;text-align:left}
 .indent{margin-left:126px}
 .feat h4{margin:0;font-size:.98rem;font-weight:600}
 
@@ -129,7 +133,7 @@ table.cmp{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem}
 table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:8px 12px;vertical-align:top;text-align:left}
 table.cmp thead th{background:var(--bg2);position:sticky;top:0;z-index:3;border-bottom:2px solid #D1D5DB;min-width:170px}
 table.cmp thead th .tiers{margin-top:4px}
-table.cmp thead th .tchip{font-size:.76rem;white-space:normal}
+table.cmp thead th .tchip{font-size:.76rem}
 table.cmp thead th .pname{font-size:1rem}
 table.cmp thead th .btn{margin-top:6px}
 table.cmp .date{font-weight:400}
@@ -183,12 +187,14 @@ footer.site .copy{font-size:.8125rem;margin:8px 0 0}
   /* Results: stacked row = product, vendor, chips, compare checkbox */
   table.list,table.list tbody,table.list tr,table.list td,table.list tbody th{display:block;width:auto!important}
   table.list thead{display:none}
-  table.list tr.result{position:relative;padding:10px 100px 10px 12px;border-bottom:1px solid var(--line)}
+  /* Name and vendor keep clear of the Compare control; the pill row below uses the full card width */
+  table.list tr.result{position:relative;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.list .c-prod,table.list .c-vendor{padding-right:96px}
   table.list td,table.list tbody th{padding:0;border:0}
   table.list .c-vendor{font-size:.85rem;margin-top:1px}
   table.list .c-tier{margin-top:6px}
   table.list .c-cmp{position:absolute;right:6px;top:6px}
-  .tchip{white-space:normal}
+  .tiers{row-gap:6px}
   .tray .in{padding:8px 16px;display:grid;grid-template-columns:1fr auto auto;gap:6px 8px}
   .tray h2{font-size:.95rem;margin:0}
   .tray .chips,.tray .empty{grid-column:1 / -1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
@@ -206,9 +212,11 @@ footer.site .copy{font-size:.8125rem;margin:8px 0 0}
   .filters-box>summary{display:none}
 }
 @media (max-width:760px){
-  .feat-row{grid-template-columns:92px minmax(0,1fr);gap:4px 10px}
+  .feat-row{gap:4px 10px}
+  .ratingcol{min-width:92px}
   .indent{margin-left:102px}
-  table.list tr.result{padding-right:108px}
+  table.list tr.result{padding-right:12px}
+  table.list .c-prod,table.list .c-vendor{padding-right:96px}
   table.list .c-cmp{top:8px;right:4px}
 }
 
@@ -297,8 +305,6 @@ footer.site .copy{font-size:.8125rem;margin:8px 0 0}
 table.cmp thead th .nogroup-note{font-weight:400}
 
 /* tier explainer (Dec 8, 2026): short tier line above the group results, and the scoring page table */
-.tierexplain{margin:16px 0 0;font-size:.92rem;color:var(--ink)}
-.tierexplain p{margin:0}
 .doc .formula{padding:8px 12px;background:var(--bg2);border-left:4px solid #D1D5DB}
 .doc table.tierdemo, .doc .tierdemo table{width:100%}
 .doc .tierdemo{margin:12px 0}
@@ -319,7 +325,8 @@ table.cmp thead th .nogroup-note{font-weight:400}
   table.cmp tbody td{width:118px;min-width:118px;max-width:118px}
   table.cmp thead th .pname{font-size:1rem;overflow-wrap:anywhere}
   table.cmp thead th .date{font-size:.875rem}
-  table.cmp thead th .tchip{font-size:.875rem}
+  /* Compare columns are a fixed 118px on phones, narrower than one group/tier pill, so only here the pill text may wrap */
+  table.cmp thead th .tchip{font-size:.875rem;white-space:normal}
   table.cmp thead th .btn{font-size:.875rem}
   table.cmp .badge{font-size:.875rem;padding:2px 8px}
   table.cmp .flag{font-size:.875rem}
@@ -345,3 +352,8 @@ table.cmp thead th .nogroup-note{font-weight:400}
 @media (min-width:1240px){
   .filters{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) minmax(0,1.25fr) auto}
 }
+
+/* Group/tier pills stay one line and one height; whole pills wrap to the next line. Only when a single pill is wider
+   than its row (under ~340px) may its own text wrap. */
+.tchip{white-space:nowrap;max-width:100%}
+@media (max-width:339px){.tchip{white-space:normal}}

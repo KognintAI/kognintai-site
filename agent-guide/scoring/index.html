@@ -31,7 +31,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </header>
     <main id="main" class="doc" tabindex="-1">
 <h1>How tier scoring works</h1>
-<p>KognintAI LLC · Database version db-1.7.5</p>
+<p>KognintAI LLC · Database version db-1.7.6</p>
 <p>Drawn from each product's public docs as of the date checked. Not advice or a recommendation, so confirm the details with the vendor.</p>
 
 <h2>What's rated</h2>
@@ -48,28 +48,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li><strong>Yes</strong>: the vendor's public pages document the feature.</li>
 <li><strong>Partial</strong>: they document it partly, or in a limited form.</li>
 <li><strong>No</strong>: the feature wasn't found on the pages we read, or the pages show the product doesn't have it.</li>
-<li><strong>Not verified</strong>: the pages we read couldn't confirm it.</li>
+<li><strong>Not verified</strong>: we couldn't confirm it from the pages we read.</li>
 </ul>
 
 <h2>The score</h2>
 <p>The score is the share of the features that apply to the product that its public docs cover, with Partial counted as half:</p>
 <p class="formula">(Yes + 0.5 × Partial) ÷ (features that apply − not verified), shown as a percentage.</p>
-<p>Features marked Not verified are left out of the score. A few features don't apply in some groups, and those are left out too. For example, Self-hostable doesn't apply in Platform-native, and Teams &amp; orgs, Enterprise governance and Audit logs don't apply in Personal. So Platform-native uses 23 features and Personal uses 21; Team and Open-source use all 24.</p>
+<p>Features marked Not verified are left out of the score. A few features don't apply in some groups, and those are left out too. For example, Self-hostable doesn't apply in Platform-native, and Teams &amp; orgs, Enterprise governance and Audit logs don't apply in Personal. So Platform-native uses 23 and Personal uses 21; Team &amp; Enterprise uses all 24.</p>
 
-<h2>Product groups</h2>
-<p>Products are placed in one or more of four groups, so each product is compared with similar products:</p>
+<h2 id="groups">Product groups</h2>
+<p>Products are placed in one or more of three groups, so each product is compared with similar products:</p>
 <ul>
-<li><strong>Platform-native</strong>: an agent that is a named mode, feature or edition of a larger platform or suite from the same vendor.</li>
-<li><strong>Team</strong>: sold to teams or organizations as a workplace agent platform.</li>
-<li><strong>Open-source</strong>: software you mainly run yourself, on your machine or your server, usually from a public repo.</li>
-<li><strong>Personal</strong>: a finished assistant sold mainly to an individual for their own work or life.</li>
+<li><strong>Platform-native</strong>: An agent that is a named mode, feature or edition of a larger platform or suite from the same vendor.</li>
+<li><strong>Team &amp; Enterprise</strong>: Sold to teams or organizations as a workplace agent platform.</li>
+<li><strong>Personal</strong>: A finished assistant that its public pages present mainly for one person's own work or life, whether vendor-hosted, on-device or self-hosted (including open-source apps you install yourself), and that isn't a team workspace product.</li>
 </ul>
-<p>Some products fit two groups. For example, an open-source product can also be sold to teams as a workplace platform. Those products are in both groups and are compared in each. Today the Guide has 81 products, and 16 of them are in two groups.</p>
+<p>Some products fit two groups. For example, a personal assistant can also be sold to teams as a workplace platform. Those products are in both groups and are compared in each. Today the Guide has 79 products, and 3 of them are in two groups. Platform-native has 7 products, Team &amp; Enterprise has 35 products and Personal has 40.</p>
+
+<h2 id="source-filter">Source filter</h2>
+<p>The Source filter shows how each product's code is licensed. Open source is a filter, not a group, so an open-source product sits in one of the three groups. Pick one of these types, or Any to show all products:</p>
+<ul>
+<li><strong>Open source (OSI licence)</strong>: the product's core code is published under a licence approved by the Open Source Initiative (OSI).</li>
+<li><strong>Source-available or mixed</strong>: the code is public, but under a licence the OSI hasn't approved (for example, one that limits commercial use), or only part of the product is open source.</li>
+<li><strong>Closed</strong>: the product's code isn't published under an open-source or source-available licence.</li>
+<li><strong>Not verified</strong>: we couldn't confirm the licence from the pages we read.</li>
+</ul>
 
 <h2>Tiers</h2>
-<p>Within a group, products are put into tiers by score. The tie band is one full feature. In score points, one feature is about 4.2 points in Team and Open-source, 4.3 points in Platform-native and 4.8 points in Personal, because those groups use different numbers of features.</p>
+<p>Within a group, products are put into tiers by score. The tie band is one full feature. In score points, one feature is about 4.2 points in Team &amp; Enterprise, 4.3 points in Platform-native and 4.8 points in Personal, because those groups use different numbers of features.</p>
 <p>The top-scoring product and every product within one tie band of it are Tier 1. The highest product left over starts Tier 2, and the same step repeats for the tiers after that.</p>
-<p>Groups have different numbers of tiers. Today, Platform-native has 4 tiers, Team has 6, Open-source has 8 and Personal has 7. The Guide shows no single rank.</p>
+<p>Groups have different numbers of tiers. Today, Platform-native has 4 tiers, Team &amp; Enterprise has 6 tiers and Personal has 8. The Guide shows no single rank.</p>
 <p>They don't measure quality, and they don't say which product is best for you.</p>
 
 <div class="tablewrap tierdemo">
@@ -89,9 +97,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <h2>Filters and freshness</h2>
-<p>Three more features are shown only as filters: Open source, Entry cost and Release stage. They don't change the score.</p>
+<p>Three more features are shown only as filters: Source, Entry cost and Release stage. They don't change the score.</p>
 <ul>
-<li><strong>Open source</strong>: open source (an OSI-approved licence), source-available or mixed licensing, closed, or Not verified.</li>
+<li><strong>Source</strong>: Open source (OSI licence), Source-available or mixed, Closed, or Not verified. See <a href="#source-filter">Source filter</a> above.</li>
 <li><strong>Entry cost</strong>: <strong>Free option</strong> (an ongoing free plan, or free self-hosting), <strong>Free trial</strong> (no ongoing free plan, but a free trial or one-time free credits), <strong>Paid only</strong> (no free plan and no free trial) or <strong>Not verified</strong> (the saved pages don't clearly show which applies).</li>
 <li><strong>Release stage</strong>: Generally available, or Beta or preview.</li>
 </ul>
@@ -99,7 +107,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>See also: <a href="../accuracy/">Accuracy</a> · <a href="../about/">About</a></p>
 </main>
     <footer class="site">
-      <p class="links"><a href="../">Agent Guide</a> · <a href="../about/">About</a> · <a href="../accuracy/">Accuracy</a> · <a href="../corrections/">Corrections</a> · <a href="../terms/">Terms</a> · <a href="../trademarks/">Trademarks</a> · <a href="../../privacy/">Privacy</a></p>
+      <p class="links"><a href="../">Agent Guide</a> · <a href="../about/">About</a> · <a href="../accuracy/">Accuracy</a> · <a href="../scoring/" aria-current="page">Tier scoring</a> · <a href="../corrections/">Corrections</a> · <a href="../terms/">Terms</a> · <a href="../trademarks/">Trademarks</a> · <a href="../../privacy/">Privacy</a></p>
       <p class="copy">© 2026 KognintAI LLC · <a href="../../">Home</a> · <a href="mailto:info@kognintai.com">info@kognintai.com</a></p>
     </footer>
   </div>

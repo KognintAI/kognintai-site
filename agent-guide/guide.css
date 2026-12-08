@@ -467,3 +467,5 @@ body[data-view="compare"] .hero .lead,body[data-view="compare"] .hero .note{disp
 .cmpnote[hidden]{display:none}
 @media (min-width:761px){.prod-head>.actions{flex-direction:column;align-items:flex-end;gap:6px}.prod-head>.actions .cmpnote{text-align:right;flex-basis:auto;white-space:nowrap}}
 .cmpnote .nw{white-space:nowrap}
+/* Phones (the owner 4:06 PM): more room between the lines of the pick note. */
+@media (max-width:760.98px){.cmpnote{line-height:1.9}}

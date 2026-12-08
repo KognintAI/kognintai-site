@@ -460,3 +460,10 @@ body[data-view="product"] #tray{display:none}
   .prod-head>.actions .btn{white-space:nowrap}
 }
 .factsbox + .cmptools,.factsbox + .callout + .cmptools{margin-top:18px}
+/* Compare view (the owner 3:55 PM): no intro line or disclaimer note under the title, the same as the product view. */
+body[data-view="compare"] .hero .lead,body[data-view="compare"] .hero .note{display:none}
+/* Product detail pick note (the owner 3:58 PM): under Add to compare, right-aligned from 761px up. */
+.cmpnote{margin:0;font-size:.88rem;color:var(--muted);flex-basis:100%}
+.cmpnote[hidden]{display:none}
+@media (min-width:761px){.prod-head>.actions{flex-direction:column;align-items:flex-end;gap:6px}.prod-head>.actions .cmpnote{text-align:right;flex-basis:auto;white-space:nowrap}}
+.cmpnote .nw{white-space:nowrap}

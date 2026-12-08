@@ -605,7 +605,8 @@
         h,
         vline,
         pills,
-        el('div', { class: 'actions' }, [addButton(p.id, p.name)])
+        // Pick note (the owner 3:58 PM): after adding, say how many are picked and link back to results / to compare.
+        el('div', { class: 'actions' }, [addButton(p.id, p.name), el('p', { class: 'cmpnote', id: 'cmp-note', 'aria-live': 'polite' })])
       ]));
       var latest = p.latest_release_date ? (safeUrl(p.latest_release_source) ? el('span', null, [fmtDate(p.latest_release_date) + ' (', linkOut(p.latest_release_source, host(p.latest_release_source)), ')']) : fmtDate(p.latest_release_date)) : null;
       // Rows by theme at four columns (the owner 3:27 and 3:31 PM): group and tier with cost; licence and hosting; use; release and checking (tier row on top, 3:32 PM).
@@ -783,6 +784,18 @@
     goBtn.setAttribute('href', urlWith({ view: 'compare', id: null }));
     goBtn.setAttribute('aria-disabled', picks.length >= 2 ? 'false' : 'true');
     $('tray-clear').hidden = picks.length === 0;
+    var note = $('cmp-note');
+    if (note && params().get('view') === 'product') {
+      clear(note);
+      var pid = params().get('id'), n = picks.length;
+      if (n) {
+        // Each part stays on one line (the owner 4:00 PM): the count, the back link, and "or Compare now".
+        note.appendChild(el('span', { class: 'nw', text: (picks.indexOf(pid) >= 0 ? 'Added ' : 'Picked ') + T.trayCount(n) + '.' }));
+        if (n < MAX_COMPARE) { note.appendChild(document.createTextNode(' ')); note.appendChild(el('span', { class: 'nw' }, [el('a', { href: urlWith({ view: null, id: null }), 'data-nav': '1', text: 'Back to results to add another' }), n >= 2 ? '' : '.'])); }
+        if (n >= 2) { note.appendChild(document.createTextNode(' ')); note.appendChild(el('span', { class: 'nw' }, [n < MAX_COMPARE ? 'or ' : '', el('a', { href: urlWith({ view: 'compare', id: null }), 'data-nav': '1', text: 'Compare now' }), '.'])); }
+      }
+      note.hidden = !n;
+    }
     var missing = picks.filter(function (id) { return !state.names[id]; });
     if (missing.length) {
       api('/api/names', { ids: missing.join(',') }).then(function (r) {

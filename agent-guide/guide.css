@@ -433,3 +433,14 @@ body[data-view="product"] .hero .note{display:none}
 /* H1 trademark sign (the owner 11:13 AM): smaller (0.52em) and raised like a superscript; line-height 0 keeps the
    heading's line height unchanged. The only H1 that reads "AI Agent Guide™" is on the main Guide page. */
 .hero h1 .tm{font-size:.52em;vertical-align:super;line-height:0;position:relative;top:-0.1em}
+
+/* Product detail, all widths (the owner 3:10 PM): no fact pills (the same three facts are rows in Product details)
+   and no Add to compare button (the compare ribbon covers it). */
+.prod-head .factpills,.prod-head .actions{display:none}
+/* Mobile product detail (the owner 3:08 PM, phones only, under 761px): official site on its own line under the name
+   and no outer frame around Product details. */
+@media (max-width:760.98px){
+  .prod-head .vendor .offsite{display:block}
+  .prod-head .vendor .sep{display:none}
+  .factsbox{border:0;border-radius:0;padding:0}
+}

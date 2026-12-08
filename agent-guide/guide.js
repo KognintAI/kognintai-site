@@ -510,7 +510,12 @@
       if (focus === 'results') {
         var bar = document.querySelector('.resultsbar');
         status.setAttribute('tabindex', '-1'); status.focus({ preventScroll: true });
-        if (bar) window.scrollTo(0, Math.max(0, bar.getBoundingClientRect().top + window.pageYOffset - 8));
+        // Re-align a few times while the group bars and fonts settle above it, unless the reader has scrolled since.
+        var lastY = -1, align = function () {
+          if (!bar || (lastY >= 0 && Math.abs(window.pageYOffset - lastY) > 2)) return;
+          window.scrollTo(0, Math.max(0, bar.getBoundingClientRect().top + window.pageYOffset - 8)); lastY = window.pageYOffset;
+        };
+        align(); [120, 350, 800, 1500].forEach(function (t) { setTimeout(align, t); });
       }
     }).catch(function (e) {
       if (my !== state.seq) return;

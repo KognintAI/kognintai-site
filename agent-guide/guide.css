@@ -474,3 +474,9 @@ body[data-view="compare"] .hero .lead,body[data-view="compare"] .hero .note{disp
   .prod-head>.actions{gap:6px}
   .prod-head>.actions .cmpnote{font-size:.82rem;line-height:1.95}
 }
+/* Firefox: it sizes the 100%-height header box against the 1px cell height, so the product header spilled down over
+   the rows below. Let Firefox size the header cells to their content (Remove sits just under the tier chip there). */
+@supports (-moz-appearance:none){
+  table.cmp thead th:not(.featcol){height:auto}
+  table.cmp thead th .cmphead{height:auto;min-height:0}
+}

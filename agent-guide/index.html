@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PGG2PVJG');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent Guide™ by KognintAI | Look up and compare AI agent products</title>
+  <meta name="description" content="Look up bot products and compare up to 4 of them side by side. Drawn from each product's public docs as of the date checked. Not advice or a recommendation, so confirm the details with the vendor.">
+  <link rel="canonical" href="https://kognintai.com/agent-guide/">
+  <meta property="og:title" content="AI Agent Guide™ by KognintAI">
+  <meta property="og:description" content="Look up bot products and compare up to 4 of them side by side.">
+  <meta property="og:url" content="https://kognintai.com/agent-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kognintai.com/assets/icon-512.png">
+  <meta property="og:site_name" content="KognintAI">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI Agent Guide™ by KognintAI">
+  <meta name="twitter:description" content="Look up bot products and compare up to 4 of them side by side.">
+  <meta name="twitter:image" content="https://kognintai.com/assets/icon-512.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/icon-512.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PGG2PVJG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="../" aria-label="KognintAI home"><img src="../assets/kognintai-wordmark-light-bg-w800.png" width="712" height="188" alt="KognintAI"></a>
+      <nav aria-label="Site">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Agent Guide</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="title">
+        <h1 id="title">AI Agent Guide™</h1>
+        <p class="lead">Look up bot products and compare up to 4 of them side by side.</p>
+        <p class="note">Drawn from each product's public docs <a href="accuracy/">as of the date checked</a>. Not advice or a recommendation, so confirm the details with the vendor.</p>
+        <p class="dbv">Database version <span id="dbv">…</span></p>
+      </section>
+
+      <section id="search-view" aria-label="Search">
+        <form id="search-form" class="panel" role="search" novalidate>
+          <div class="searchrow">
+            <div class="field">
+              <label for="q">Search by product or vendor</label>
+              <input type="search" id="q" name="q" maxlength="100" autocomplete="off" spellcheck="false">
+            </div>
+            <button class="btn outline" type="submit">Search</button>
+          </div>
+          <details class="filters-box" id="filters-box">
+            <summary><span class="sum-text">Filters</span> <span id="filters-count" class="fcount" hidden></span></summary>
+            <fieldset class="filters">
+              <legend class="vh">Filters</legend>
+              <div class="field">
+                <label for="seg">Product group</label>
+                <select id="seg" name="seg">
+                  <option value="">All groups</option>
+                  <option value="suite">Platform-native</option>
+                  <option value="team">Team &amp; enterprise</option>
+                  <option value="oss">Open-source</option>
+                  <option value="consumer">Consumer</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cost">Entry cost</label>
+                <select id="cost" name="cost">
+                  <option value="">Any</option>
+                  <option value="free">Free option</option>
+                  <option value="low">Free trial, or paid up to $30/mo</option>
+                  <option value="higher">Other paid only</option>
+                  <option value="nv">Not verified</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="os">Open source</label>
+                <select id="os" name="os">
+                  <option value="">Any</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                  <option value="nv">Not verified</option>
+                </select>
+              </div>
+              <div class="field featfield">
+                <span class="lbl" id="featpick-label">Features</span>
+                <details class="featpick" id="featpick" aria-labelledby="featpick-label">
+                  <summary><span class="sum-text">Choose features</span> <span id="feat-count" class="fcount">Any</span></summary>
+                  <div class="featpanel" id="featpanel">
+                    <p class="feathint" id="feat-hint">Tick up to 8 features. Results show only products that have every ticked feature.</p>
+                    <div class="featgroups" id="featgroups"></div>
+                  </div>
+                </details>
+              </div>
+              <div class="field">
+                <label for="stage">Release stage</label>
+                <select id="stage" name="stage">
+                  <option value="">Any</option>
+                  <option value="ga">Generally available</option>
+                  <option value="beta">Beta or preview</option>
+                </select>
+              </div>
+              <div class="field clearfield">
+                <button class="btn outline small" type="button" id="clear">Clear filters</button>
+              </div>
+            </fieldset>
+          </details>
+        </form>
+
+        <div class="featchips" id="featchips" hidden>
+          <span class="featchips-label" id="featchips-label">Must have:</span>
+          <ul id="featchip-list" aria-labelledby="featchips-label"></ul>
+          <div class="levelrow" id="levelrow">
+            <label class="levellabel" for="level">Feature must be</label>
+            <select id="level" name="level">
+              <option value="y">Documented</option>
+              <option value="yp">Documented or partly</option>
+            </select>
+          </div>
+        </div>
+
+        <section class="poolbox" id="poolbox" aria-labelledby="pool-title">
+          <div class="poolhead">
+            <h2 id="pool-title" class="pooltitle">Products by group</h2>
+            <p class="pooltotal" id="pool-total"></p>
+          </div>
+          <ul class="poolbars" id="poolbars"></ul>
+          <p class="poolnote" id="pool-note">Some products are in two groups, so the bars can add up to more than the total. Pick a bar to filter by that group.</p>
+        </section>
+
+        <p id="status" class="status count" role="status" aria-live="polite"></p>
+        <div class="tablewrap listwrap" role="region" aria-label="Results" tabindex="0">
+          <table class="list" id="results-table">
+            <thead>
+              <tr>
+                <th scope="col" class="c-prod">Product</th>
+                <th scope="col" class="c-vendor">Vendor</th>
+                <th scope="col" class="c-tier">Feature coverage</th>
+                <th scope="col" class="c-cmp">Compare</th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+        <nav id="pager" class="pager" aria-label="Results pages"></nav>
+      </section>
+
+      <section id="product-view" aria-live="polite" hidden></section>
+      <section id="compare-view" aria-live="polite" hidden></section>
+    </main>
+
+    <footer class="site">
+      <div class="cols">
+        <section aria-labelledby="how">
+          <h2 id="how">How it works</h2>
+          <p>Each product is rated on 24 features, grouped into five areas. For each feature, the product gets:</p>
+          <ul>
+            <li><strong>Y</strong>: the vendor's public pages document the feature;</li>
+            <li><strong>P</strong>: they document it partly, or in a limited form;</li>
+            <li><strong>N</strong>: the feature wasn't found on the pages we read, or the pages show the product doesn't have it;</li>
+            <li><strong>Not verified</strong>: we couldn't confirm it from the pages we read.</li>
+          </ul>
+          <p>Tiers and ties describe documented-feature coverage within one segment. They aren't a quality ranking, and they don't say which product is better for you.</p>
+        </section>
+        <section aria-labelledby="fix">
+          <h2 id="fix">Request a correction</h2>
+          <p>If you see a mistake in the Guide, tell us at <a href="mailto:info@kognintai.com?subject=Correction">info@kognintai.com</a>. Please include the product, the item or field, what the Guide shows now, and a public source that shows the mistake, if you have one.</p>
+          <p>If you want to send a legal notice, please send it to <a href="mailto:info@kognintai.com?subject=Legal%20notice">info@kognintai.com</a> (subject line: Legal notice).</p>
+        </section>
+      </div>
+      <p class="links"><a href="about/">About</a> · <a href="accuracy/">Accuracy</a> · <a href="corrections/">Corrections</a> · <a href="terms/">Terms</a> · <a href="trademarks/">Trademarks</a> · <a href="../privacy/">Privacy</a></p>
+      <p class="copy">© 2026 KognintAI LLC · <a href="../">Home</a> · <a href="mailto:info@kognintai.com">info@kognintai.com</a></p>
+    </footer>
+  </div>
+
+  <aside id="tray" class="tray" aria-labelledby="tray-title">
+    <div class="in">
+      <h2 id="tray-title">Compare <span id="tray-count">(0 of 4)</span></h2>
+      <ul id="chips" class="chips"></ul>
+      <p id="tray-empty" class="empty">Add 2 to 4 products to compare.</p>
+      <a id="tray-go" class="btn" href="?view=compare" aria-disabled="true">Compare</a>
+      <button id="tray-clear" class="btn outline small" type="button">Clear</button>
+    </div>
+  </aside>
+</body>
+</html>

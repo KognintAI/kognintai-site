@@ -104,6 +104,9 @@ table.list thead .c-cmp{text-align:right}
 .feat-row>h4{flex:1 1 9em;min-width:0;overflow-wrap:anywhere}
 .ratingcol .badge{max-width:100%;white-space:normal;text-align:left}
 .indent{margin-left:126px}
+/* Filter fields: pills are longer ("Open source (OSI licence)"), so one fixed column fits the longest and the field names line up. */
+.filtergroup .ratingcol{flex:0 0 188px;width:188px;min-width:0}
+.filtergroup .indent{margin-left:202px}
 .feat h4{margin:0;font-size:.98rem;font-weight:600}
 
 /* Rating labels: muted neutral tints */
@@ -218,6 +221,9 @@ footer.site .copy{font-size:.8125rem;margin:8px 0 0}
   .feat-row{gap:4px 10px}
   .ratingcol{min-width:92px}
   .indent{margin-left:102px}
+  .filtergroup .ratingcol{flex:0 0 188px;width:188px}
+  .filtergroup .indent{margin-left:198px}
+  .filtergroup .feat-row>h4{flex-basis:6em}
   table.list tr.result{padding-right:12px}
   table.list .c-prod,table.list .c-vendor{padding-right:96px}
   table.list .c-cmp{top:8px;right:4px}

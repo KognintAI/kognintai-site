@@ -669,7 +669,7 @@
         view.appendChild(sec);
       });
       // Filter-only fields: shown with evidence, not rated.
-      var fsec = el('section', { class: 'group', 'aria-labelledby': 'g-filters' });
+      var fsec = el('section', { class: 'group filtergroup', 'aria-labelledby': 'g-filters' });
       fsec.appendChild(el('h3', { id: 'g-filters', text: T.filterOnly }));
       [['open_source', T.codeLicence, OS_FIELD_LABEL], ['entry_cost', T.entryCost, COST_LABEL], ['release_maturity', T.releaseStage, STAGE_LABEL]].forEach(function (x) {
         var fe = fil[x[0]]; if (!fe) return;

@@ -236,7 +236,7 @@
     var gname = (SEG_SHORT[t.segment] || SEG_SHORT_BY_KEY[t.segment_key] || t.segment);
     return 'Tier ' + t.tier + ' of ' + n + ' in ' + gname + ', by feature coverage';
   }
-  // tiedSeg: in the results list, '(tied)' shows only on the picked group's chip; product pages pass undefined and always show it
+  // tiedSeg: in the results list and compare view, '(tied)' shows only on the picked group's chip; product pages pass undefined and always show it
   function tiersNode(tiers, noGroupNote, withReason, tiedSeg) {
     var p = el('span', { class: 'tiers' });
     p.appendChild(el('span', { class: 'vh', text: T.tierLead + ': ' }));
@@ -756,7 +756,7 @@
         headRow.appendChild(el('th', { scope: 'col' }, [el('div', { class: 'cmphead' }, [
           el('div', { class: 'pname' }, [el('a', { href: urlWith({ view: 'product', id: p.id }), 'data-nav': '1', text: p.name })]),
           el('div', { class: 'date', text: p.vendor || '' }),
-          tiersNode(p.tiers, p.no_group_note, true),
+          tiersNode(p.tiers, p.no_group_note, true, segParam() || null),
           el('div', { class: 'cmpremove' }, [el('button', { type: 'button', class: 'btn outline xsmall', 'aria-label': T.remove + ': ' + p.name, text: T.remove, onclick: function () { toggleCompare(p.id); } })])
         ])]));
       });

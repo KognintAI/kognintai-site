@@ -104,6 +104,10 @@ table.list thead .c-cmp{text-align:right}
 .feat-row>h4{flex:1 1 9em;min-width:0;overflow-wrap:anywhere}
 .ratingcol .badge{max-width:100%;white-space:normal;text-align:left}
 .indent{margin-left:126px}
+.matrix{margin:20px 0 8px}
+.matrix img{display:block;width:100%;max-width:760px;height:auto}
+.matrix a{display:block;cursor:zoom-in}
+.matrix figcaption{font-size:13px;color:#666;margin-top:6px}
 /* Filter fields: pills are longer ("Open source (OSI licence)"), so one fixed column fits the longest and the field names line up. */
 .filtergroup .ratingcol{flex:0 0 188px;width:188px;min-width:0}
 .filtergroup .indent{margin-left:202px}

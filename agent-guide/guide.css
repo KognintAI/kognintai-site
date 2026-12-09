@@ -286,9 +286,12 @@ footer.site .copy{font-size:.8125rem;margin:8px 0 0}
   .featpanel{position:static;width:auto;box-shadow:none;max-height:none;margin-top:6px}
   .featgroups{grid-template-columns:1fr}
   .featfield{grid-column:1 / -1}
-  .poolbar{grid-template-columns:126px minmax(0,1fr) 30px 74px;gap:8px;font-size:.85rem}
-  .poolname{white-space:nowrap}
-  .poolrange{font-size:.78rem}
+  /* phones: score range sits in small text under each bar, one group per row */
+  .poolbar{grid-template-columns:9.8em minmax(0,1fr) 2.4em;grid-template-rows:auto auto;column-gap:8px;row-gap:3px;font-size:.85rem}
+  .poolname{white-space:nowrap;grid-column:1;grid-row:1 / 3}
+  .pooltrack{grid-column:2;grid-row:1;height:26px}
+  .poolnum{grid-column:3;grid-row:1 / 3}
+  .poolrange{grid-column:2;grid-row:2;text-align:left;font-size:.74rem;font-weight:600;color:#475569;line-height:1.1}
 }
 @media (max-width:480px){
   .filters .field:first-of-type{grid-column:1 / -1}

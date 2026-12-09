@@ -32,7 +32,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <main id="main" class="doc" tabindex="-1">
 <p class="backguide"><a class="btn outline small" href="../">← Back to the Guide</a></p>
 <h1>How tier scoring works</h1>
-<p>KognintAI LLC · Database version db-1.7.8</p>
+<p>KognintAI LLC · Database version db-1.7.9</p>
 <p>Drawn from each product's public docs as of the date checked. Not advice or a recommendation, so confirm the details with the vendor.</p>
 
 <h2>What's rated</h2>
@@ -68,25 +68,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <figure class="matrix"><a href="scoring-matrix-1520w.png" target="_blank" rel="noopener" aria-label="Open the full-size feature matrix image"><img src="scoring-matrix-760w.png" srcset="scoring-matrix-760w.png 1x, scoring-matrix-1520w.png 2x" width="760" height="1402" loading="lazy" alt="Matrix of the 24 scored features, grouped by 5 themes, showing which of three product groups is rated on each. Team &amp; Enterprise is rated on all 24, Platform-native agents on 23 (not Self-hostable), and Personal on 21 (not Teams &amp; orgs, Enterprise governance or Audit logs)."></a><figcaption>Tap or click the image to enlarge.</figcaption></figure>
 
 <h2>Tiers</h2>
-<p>Within a group, products are put into tiers by score. The tie band is one full feature. In score points, one feature is about 4.2 points in Team &amp; Enterprise, 4.3 points in Platform-native and 4.8 points in Personal, because those groups use different numbers of features.</p>
-<p>The top-scoring product and every product within one tie band of it are Tier 1. The highest product left over starts Tier 2, and the same step repeats for the tiers after that.</p>
-<p>Groups have different numbers of tiers. Today, Platform-native has 4 tiers, Team &amp; Enterprise has 7 tiers and Personal has 8. The Guide shows no single rank.</p>
+<p>Within a group, products are put into tiers by score. Tier 1 runs from the group's top score down to and including 10 points below it. Each later tier is the next 10 points down. If a 10-point step has no products, it's skipped, so tier numbers stay 1, 2, 3 and so on, and each tier shows its score range so any gap is visible. Groups have different numbers of tiers. Today, Team &amp; Enterprise has 5, Personal has 6 and Platform-native has 4. Because 10 points covers a different number of features in each group, compare tiers only within one group.</p>
 <p>When a group is picked, products inside a tier are listed from the highest score to the lowest. Products with the same score are listed with more Yes ratings first, then A to Z. A product is shown as tied only when another product in its group has the same score and the same number of Yes ratings. This order is only for reading the list; the Guide shows no place numbers.</p>
-<p>Tiers are bands set within each group, measured from the group's top score. A product's tier can move when other products' scores change, even if its own score stays the same or moves the other way, so compare tiers only within one group and as of the date shown.</p>
+<p>Tiers start from the group's top score, so a product's tier can change when another product's score changes, even if its own score stays the same. Compare tiers as of the date shown. The Guide shows no single rank.</p>
 <p>They don't measure quality, and they don't say which product is best for you.</p>
 
 <div class="tablewrap tierdemo">
 <table>
-<caption>Made-up example: how tiers are set in one group. The tie band is one feature.</caption>
+<caption>Made-up example: how tiers are set in one group.</caption>
 <thead>
-<tr><th scope="col">Product</th><th scope="col">Score</th><th scope="col">Gap to the current tier's top</th><th scope="col">Tier</th></tr>
+<tr><th scope="col">Product</th><th scope="col">Score</th><th scope="col">Tier and range</th><th scope="col">Why</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Example A</th><td>90</td><td>0 (top)</td><td>1</td></tr>
-<tr><th scope="row">Example B</th><td>87</td><td>3, within one feature</td><td>1</td></tr>
-<tr><th scope="row">Example C</th><td>81</td><td>9, so it starts a new tier</td><td>2</td></tr>
-<tr><th scope="row">Example D</th><td>78</td><td>3 from C</td><td>2</td></tr>
-<tr><th scope="row">Example E</th><td>70</td><td>11 from C, so it starts a new tier</td><td>3</td></tr>
+<tr><th scope="row">Example A</th><td>92</td><td>Tier 1 (92 to 82)</td><td>the top score</td></tr>
+<tr><th scope="row">Example B</th><td>85</td><td>Tier 1 (92 to 82)</td><td>within 10 points of the top</td></tr>
+<tr><th scope="row">Example C</th><td>79</td><td>Tier 2 (below 82 to 72)</td><td>the next 10 points down</td></tr>
+<tr><th scope="row">Example D</th><td>58</td><td>Tier 3 (below 62 to 52)</td><td>no product falls between 72 and 62, so that step is skipped</td></tr>
 </tbody>
 </table>
 </div>

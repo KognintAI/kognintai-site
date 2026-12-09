@@ -75,6 +75,17 @@
     poolCount: function (n) { return n === 1 ? '1 product' : n + ' products'; },
     poolPick: 'Filter by this group',
     poolActive: 'Group filter on; pick again to clear it',
+    poolRangeNote: 'The range is the lowest to highest score, out of 100, of the products that match your filters.',
+    poolRange: function (c) {
+      if (!c.count || c.score_min == null || c.score_max == null) return '\u2013';
+      var lo = Number(c.score_min).toFixed(1), hi = Number(c.score_max).toFixed(1);
+      return (c.count === 1 || lo === hi) ? hi : lo + ' to ' + hi;
+    },
+    poolRangeAria: function (c) {
+      if (!c.count || c.score_min == null || c.score_max == null) return 'no scores';
+      var lo = Number(c.score_min).toFixed(1), hi = Number(c.score_max).toFixed(1);
+      return (c.count === 1 || lo === hi) ? 'score ' + hi : 'scores ' + lo + ' to ' + hi;
+    },
     details: 'Product details',
     showDetails: 'Show details',
     hideDetails: 'Hide details',
@@ -440,7 +451,7 @@
     var active = segParam();
     $('pool-total').textContent = T.poolTotal(r.pool_total);
     var nogroup = typeof r.pool_total === 'number' ? r.pool_total - (typeof r.pool_grouped === 'number' ? r.pool_grouped : r.pool_total) : 0;
-    $('pool-note').textContent = T.poolOverlap + (nogroup > 0 ? ' ' + T.poolNoGroup(nogroup) : '') + ' ' + T.poolPickBar;
+    $('pool-note').textContent = T.poolOverlap + (nogroup > 0 ? ' ' + T.poolNoGroup(nogroup) : '') + ' ' + T.poolRangeNote + ' ' + T.poolPickBar;
     var oldAll = document.getElementById('pool-showall'); if (oldAll) oldAll.parentNode.removeChild(oldAll);
     if (active) {
       var allBtn = el('button', { type: 'button', id: 'pool-showall', class: 'btn outline small', text: T.poolShowAll });
@@ -452,13 +463,15 @@
       var isActive = active === c.key;
       var b = el('button', {
         type: 'button', class: 'poolbar' + (isActive ? ' active' : ''), 'aria-pressed': isActive ? 'true' : 'false',
-        'aria-label': label + ': ' + T.poolCount(c.count) + (isActive ? '. ' + T.poolActive : '. ' + T.poolPick)
+        'aria-label': label + ': ' + T.poolCount(c.count) + ', ' + T.poolRangeAria(c) + (isActive ? '. ' + T.poolActive : '. ' + T.poolPick)
       });
       var fill = el('span', { class: 'poolfill' });
       fill.style.width = (c.count / max * 100).toFixed(1) + '%';
       b.appendChild(el('span', { class: 'poolname', text: label }));
       b.appendChild(el('span', { class: 'pooltrack', 'aria-hidden': 'true' }, [fill]));
       b.appendChild(el('span', { class: 'poolnum', text: String(c.count) }));
+      // db-1.7.9: low to high score of the matching products in this group (from /api/search group_counts).
+      b.appendChild(el('span', { class: 'poolrange', 'aria-hidden': 'true', text: T.poolRange(c) }));
       b.addEventListener('click', function () {
         go({ seg: isActive ? null : c.key, page: null, view: null, id: null }, { focus: false });
         var again = $('poolbars').querySelector('[data-seg="' + c.key + '"]');

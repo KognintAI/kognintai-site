@@ -14,7 +14,7 @@
   var ID_RE = /^[a-z0-9_]{1,64}$/;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-  // ---- UI strings (placeholders for Plan; listed in NOTES.md) ----
+  // ---- UI strings ----
   var T = {
     addCompare: 'Add to compare',
     removeCompare: 'Remove from compare',
@@ -95,7 +95,7 @@
     keyFacts: 'Key facts'
   };
   var RATING_CLASS = { 'Y': 'r-Y', 'P': 'r-P', 'N': 'r-N', 'not verified': 'r-nv' };
-  // Cell labels (placeholders for Plan). N splits into "Not found" (not found in docs) and "No".
+  // Cell labels. N splits into "Not found" (not found in docs) and "No".
   var RATING_WORD = { 'Y': 'Yes', 'P': 'Partial', 'N': 'No', 'not verified': 'Not verified' };
   var SEG_OK = ['suite', 'team', 'consumer']; // product group filter values (db-1.7.6: three groups; an old ?seg=oss link falls back to all groups)
   var SEG_SHORT_BY_KEY = { suite: 'Platform-native', team: 'Team & Enterprise', consumer: 'Personal' };
@@ -519,7 +519,7 @@
         ? el('span', { class: 'btn outline small off', 'aria-disabled': 'true', text: T.next })
         : el('a', { class: 'btn outline small', href: urlWith({ page: r.page + 1 }), 'data-nav': '1', 'data-focus': 'status', text: T.next }));
       if (focus === 'status') { status.setAttribute('tabindex', '-1'); status.focus(); }
-      // Back to results (4:12 PM): land on the results bar (count and sort) at the top of the results table, not the filters.
+      // Back to results: land on the results bar (count and sort) at the top of the results table, not the filters.
       if (focus === 'results') {
         var bar = document.querySelector('.resultsbar');
         status.setAttribute('tabindex', '-1'); status.focus({ preventScroll: true });
@@ -629,11 +629,11 @@
         h,
         vline,
         pills,
-        // Pick note (3:58 PM): after adding, say how many are picked and link back to results / to compare.
+        // Pick note: after adding, say how many are picked and link back to results / to compare.
         el('div', { class: 'actions' }, [addButton(p.id, p.name), el('p', { class: 'cmpnote', id: 'cmp-note', 'aria-live': 'polite' })])
       ]));
       var latest = p.latest_release_date ? (safeUrl(p.latest_release_source) ? el('span', null, [fmtDate(p.latest_release_date) + ' (', linkOut(p.latest_release_source, host(p.latest_release_source)), ')']) : fmtDate(p.latest_release_date)) : null;
-      // Rows by theme at four columns (3:27 and 3:31 PM): group and tier with cost; licence and hosting; use; release and checking (tier row on top, 3:32 PM).
+      // Rows by theme at four columns: group and tier with cost; licence and hosting; use; release and checking (tier row on top).
       var dl = el('dl', { class: 'facts' }, [
         factRow(T.tierLead, tiersNode(p.tiers, p.no_group_note, true)),
         factRow(T.entryCost, cost === 'Not verified' ? el('span', { class: 'flag nv', text: T.notVerified }) : cost),
@@ -813,7 +813,7 @@
       clear(note);
       var pid = params().get('id'), n = picks.length;
       if (n) {
-        // Each part stays on one line (4:00 PM): the count, the back link, and "or Compare now".
+        // Each part stays on one line: the count, the back link, and "or Compare now".
         note.appendChild(el('span', { class: 'nw', text: (picks.indexOf(pid) >= 0 ? 'Added ' : 'Picked ') + T.trayCount(n) + '.' }));
         if (n < MAX_COMPARE) { note.appendChild(document.createTextNode(' ')); note.appendChild(el('span', { class: 'nw' }, [el('a', { href: urlWith({ view: null, id: null }), 'data-nav': '1', 'data-focus': 'results', text: 'Back to results to add another' }), n >= 2 ? '' : '.'])); }
         if (n >= 2) { note.appendChild(document.createTextNode(' ')); note.appendChild(el('span', { class: 'nw' }, [n < MAX_COMPARE ? 'or ' : '', el('a', { href: urlWith({ view: 'compare', id: null }), 'data-nav': '1', text: 'Compare now' }), '.'])); }

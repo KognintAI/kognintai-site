@@ -790,9 +790,25 @@
       view.appendChild(el('p', { class: 'status', text: T.compareCaption }));
       view.appendChild(tools);
       view.appendChild(el('div', { class: 'tablewrap cmpwrap', role: 'region', 'aria-labelledby': 'cmp-title', tabindex: '0' }, [table]));
+      alignCmpHeads(table);
       if (focus !== false) h.focus();
       renderTray();
     }).catch(function (e) { if (my === state.seq) st.textContent = errText(e); });
+  }
+
+  // Compare header: give every product header the same height so the tier chip and Remove sit on the same lines
+  // at the bottom in every browser (Firefox ignores the 100%-height header box).
+  function alignCmpHeads(table) {
+    var heads = table.querySelectorAll('thead .cmphead');
+    function run() {
+      var max = 0;
+      Array.prototype.forEach.call(heads, function (d) { d.style.minHeight = ''; });
+      Array.prototype.forEach.call(heads, function (d) { max = Math.max(max, d.offsetHeight); });
+      Array.prototype.forEach.call(heads, function (d) { d.style.minHeight = max + 'px'; });
+    }
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    if (!alignCmpHeads.bound) { alignCmpHeads.bound = true; window.addEventListener('resize', function () { var t = document.querySelector('#compare-view table.cmp'); if (t) alignCmpHeads(t); }); }
   }
 
   function renderTray() {

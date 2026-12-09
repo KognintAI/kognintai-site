@@ -236,7 +236,8 @@
     var gname = (SEG_SHORT[t.segment] || SEG_SHORT_BY_KEY[t.segment_key] || t.segment);
     return 'Tier ' + t.tier + ' of ' + n + ' in ' + gname + ', by feature coverage';
   }
-  function tiersNode(tiers, noGroupNote, withReason) {
+  // tiedSeg: in the results list, '(tied)' shows only on the picked group's chip; product pages pass undefined and always show it
+  function tiersNode(tiers, noGroupNote, withReason, tiedSeg) {
     var p = el('span', { class: 'tiers' });
     p.appendChild(el('span', { class: 'vh', text: T.tierLead + ': ' }));
     if (!tiers || !tiers.length) {
@@ -247,7 +248,7 @@
       return p;
     }
     tiers.forEach(function (t) {
-      var chip = el('span', { class: 'tchip', text: (SEG_SHORT[t.segment] || t.segment) + ' · Tier ' + t.tier + (t.tied ? ' (' + T.tied + ')' : '') });
+      var chip = el('span', { class: 'tchip', text: (SEG_SHORT[t.segment] || t.segment) + ' · Tier ' + t.tier + (t.tied && (tiedSeg === undefined || tiedSeg === t.segment_key) ? ' (' + T.tied + ')' : '') });
       var tip = tierTip(t);
       if (tip) {
         // title for mouse hover; visually hidden text so screen readers and touch users' assistive tech get the same words
@@ -503,7 +504,7 @@
         list.appendChild(el('tr', { class: 'result' }, [
           el('th', { scope: 'row', class: 'c-prod', 'data-label': T.colProduct }, [el('a', { href: urlWith({ view: 'product', id: it.id }), 'data-nav': '1', text: it.name })]),
           el('td', { class: 'c-vendor', 'data-label': T.colVendor, text: it.vendor || '' }),
-          el('td', { class: 'c-tier', 'data-label': T.colCoverage }, [tiersNode(it.tiers, it.no_group_note, false)]),
+          el('td', { class: 'c-tier', 'data-label': T.colCoverage }, [tiersNode(it.tiers, it.no_group_note, false, segParam() || null)]),
           el('td', { class: 'c-cmp', 'data-label': T.compareWord }, [addButton(it.id, it.name, true)])
         ]));
       });

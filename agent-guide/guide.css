@@ -294,7 +294,7 @@ footer.site .copy{font-size:.8125rem;margin:8px 0 0}
   .poolrange{grid-column:2;grid-row:2;text-align:left;font-size:.74rem;font-weight:600;color:#475569;line-height:1.1}
   /* phones: name column shrinks to the longest group name so the bars start right after it */
   @supports (grid-template-columns:subgrid){
-    .poolbars{grid-template-columns:max-content minmax(0,1fr) 2.4em}
+    .poolbars{grid-template-columns:max-content minmax(0,1fr) max-content}
     .poolbars>li{grid-column:1 / -1;display:grid;grid-template-columns:subgrid}
     .poolbar{grid-column:1 / -1;grid-template-columns:subgrid}
   }

@@ -156,6 +156,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .phase-title{font-size:.78rem;line-height:1.25}
       .sub-cta{display:none}
     }
+  
+    /* Mobile menu toggle (hidden on desktop) */
+    .mob-menu{display:none;position:relative}
+    .mob-menu summary{
+      list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+      padding:6px 11px;border-radius:7px;border:1px solid var(--line);
+      background:#fff;color:var(--ink);font-size:.84rem;font-weight:700;
+    }
+    .mob-menu summary::-webkit-details-marker{display:none}
+    .mob-menu summary svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+    .mob-menu[open] summary{background:var(--bg-tint);border-color:#CBD5E1}
+    .mob-drop{
+      position:absolute;right:0;top:calc(100% + 8px);z-index:120;min-width:196px;
+      background:#fff;border:1px solid var(--line);border-radius:10px;
+      box-shadow:0 12px 28px rgba(15,23,42,.12);padding:6px;
+      display:flex;flex-direction:column;gap:2px;
+    }
+    .mob-drop a{
+      display:block;padding:9px 11px;border-radius:7px;text-decoration:none;
+      color:var(--ink);font-size:.9rem;font-weight:600;
+    }
+    .mob-drop a:hover{background:var(--bg-tint)}
+    .mob-drop a[aria-current="page"]{color:var(--accent);background:var(--soft)}
+    @media (max-width:740px){
+      .site-head-inner{padding:11px 0;flex-wrap:nowrap}
+      .brand img{height:25px}
+      .site-nav{display:none}
+      .mob-menu{display:block}
+      .sub-inner{padding:10px 0}
+      .switch-link{padding:6px 13px;font-size:.82rem}
+      .sub-cta{padding:6px 11px;font-size:.8rem}
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -193,6 +225,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="../squadaudit/">SquadAudit™</a>
         <a href="./" aria-current="page">Services</a>
       </nav>
+      <details class="mob-menu">
+        <summary aria-label="Open menu">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>
+          Menu
+        </summary>
+        <nav class="mob-drop" aria-label="Mobile site menu">
+          <a href="../">Home</a>
+          <a href="./" aria-current="page">Services</a>
+          <a href="../work/">Work &amp; Domains</a>
+          <a href="../agent-guide/">Agent Guide™</a>
+          <a href="../squadchart/">SquadChart™</a>
+          <a href="../squadaudit/">SquadAudit™</a>
+        </nav>
+      </details>
     </div>
   </header>
 
@@ -237,20 +283,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="phases" role="tablist" aria-label="Engagement phases">
           <button type="button" class="phase-btn" role="tab" aria-selected="true" data-phase="0">
-            <span class="phase-num">01 · ASSESS</span>
+            <span class="phase-num">1 · ASSESS</span>
             <span class="phase-title">Scope &amp; plan</span>
           </button>
           <button type="button" class="phase-btn" role="tab" aria-selected="false" data-phase="1">
-            <span class="phase-num">02 · BUILD</span>
+            <span class="phase-num">2 · BUILD</span>
             <span class="phase-title">Build &amp; validate</span>
           </button>
           <button type="button" class="phase-btn" role="tab" aria-selected="false" data-phase="2">
-            <span class="phase-num">03 · HAND OFF</span>
+            <span class="phase-num">3 · HAND OFF</span>
             <span class="phase-title">Train &amp; sustain</span>
           </button>
         </div>
         <div class="phase-detail" id="phase-detail" aria-live="polite">
-          <strong>Phase 01:</strong> We map where manual reporting, scattered data, or repetitive workflows slow teams down, then lock a realistic scope with clear success criteria.
+          <strong>Phase 1:</strong> We map where manual reporting, scattered data, or repetitive workflows slow teams down, then lock a realistic scope with clear success criteria.
         </div>
 
         <div class="cap-tabs" role="tablist" aria-label="Practice areas">
@@ -381,9 +427,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <script>
     (function () {
       var phaseCopy = [
-        '<strong>Phase 01:</strong> We map where manual reporting, scattered data, or repetitive workflows slow teams down, then lock a realistic scope with clear success criteria.',
-        '<strong>Phase 02:</strong> We build validated data pipelines, dashboards, and custom bots directly in your stack—adding guardrails so AI-assisted insights hold up under scrutiny.',
-        '<strong>Phase 03:</strong> We document everything, train your internal owners, and leave clean governance and runbooks behind so your team stays self-sufficient.'
+        '<strong>Phase 1:</strong> We map where manual reporting, scattered data, or repetitive workflows slow teams down, then lock a realistic scope with clear success criteria.',
+        '<strong>Phase 2:</strong> We build validated data pipelines, dashboards, and custom bots directly in your stack—adding guardrails so AI-assisted insights hold up under scrutiny.',
+        '<strong>Phase 3:</strong> We document everything, train your internal owners, and leave clean governance and runbooks behind so your team stays self-sufficient.'
       ];
       var phaseBtns = document.querySelectorAll('.phase-btn');
       var phaseOut = document.getElementById('phase-detail');

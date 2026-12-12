@@ -167,9 +167,9 @@ footer.site{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);fo
 footer.site h2{font-size:1rem;color:var(--ink);margin:16px 0 4px}
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 32px}
 footer.site ul{margin:4px 0;padding-left:1.2em}
-footer.site .links{margin:20px 0 4px}
+footer.site .links{margin:20px 0 14px;line-height:1.75}
 footer.site .links a{margin-right:4px}
-footer.site .copy{font-size:.8125rem;margin:8px 0 0}
+footer.site .copy{font-size:.8125rem;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);line-height:1.75}
 .err{color:#991B1B;font-weight:600}
 [hidden]{display:none!important}
 

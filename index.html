@@ -258,6 +258,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .mobile-home .m-social svg,.mobile-home .m-social img{width:20px;height:20px;display:block;fill:currentColor;object-fit:contain}
       .mobile-home .m-vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
     }
+  
+    /* Clean mobile phase card alignment */
+    .phase-btn{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left}
+    @media (max-width:640px){
+      .phases{gap:7px}
+      .phase-btn{padding:11px 9px}
+      .phase-num{font-size:.66rem;letter-spacing:.04em;white-space:nowrap}
+      .phase-title{font-size:.86rem;line-height:1.25}
+    }
   </style>
   <script type="application/ld+json">
   {

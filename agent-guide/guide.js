@@ -10,7 +10,7 @@
   // The Worker API on workers.dev.
   // CORS on the Worker allows kognintai.com and www.kognintai.com.
   var API_BASE = 'https://agent-guide.kognintai.workers.dev';
-  var MAX_COMPARE = 4;
+  var MAX_COMPARE = 6;
   var ID_RE = /^[a-z0-9_]{1,64}$/;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -18,7 +18,7 @@
   var T = {
     addCompare: 'Add to compare',
     removeCompare: 'Remove from compare',
-    compareFull: 'Compare is full (4)',
+    compareFull: 'Compare is full (6)',
     compareWord: 'Compare',
     compareFullShort: 'Full',
     loading: 'Loading…',
@@ -60,7 +60,7 @@
     expandAll: 'Show all sources',
     collapseAll: 'Hide all sources',
     remove: 'Remove',
-    trayEmpty: 'Add 2 to 4 products to compare.',
+    trayEmpty: 'Add 2 to 6 products to compare.',
     trayCount: function (n) { return '(' + n + ' of ' + MAX_COMPARE + ')'; },
     nvCount: function (n) { return n + ' of 24 features not verified'; },
     feature: 'Feature',

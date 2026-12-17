@@ -17,12 +17,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:description" content="How to use SquadChart™, with every command and examples: getting started, groups on or off, first charts, making changes, handoffs, Finish, and Start over.">
   <meta property="og:url" content="https://kognintai.com/squadchart/tutorial/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://kognintai.com/squadchart/assets/wiki-r19k4-social-r6-1080x1350.png">
+  <meta property="og:image" content="https://kognintai.com/squadchart/assets/wiki-social-r8b-1080x1350.png">
   <meta property="og:site_name" content="KognintAI">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SquadChart™ Tutorial | KognintAI">
   <meta name="twitter:description" content="How to use SquadChart™, with every command and examples: getting started, groups on or off, first charts, making changes, handoffs, Finish, and Start over.">
-  <meta name="twitter:image" content="https://kognintai.com/squadchart/assets/wiki-r19k4-social-r6-1080x1350.png">
+  <meta name="twitter:image" content="https://kognintai.com/squadchart/assets/wiki-social-r8b-1080x1350.png">
   <link rel="icon" href="../assets/squadchart-R1b-w800-favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/squadchart-R1b-w800-avatar-180.png">
   <style>
@@ -68,9 +68,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>How to use SquadChart™, with every command and examples.</p>
     <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#getting-started">Getting started</a></li><li><a href="#groups-on-off">Groups on or off</a></li><li><a href="#first-charts">Your first charts</a></li><li><a href="#make-changes">Make changes</a></li><li><a href="#handoffs">Handoffs</a></li><li><a href="#command-list">Command list</a></li><li><a href="#finish">Finish</a></li><li><a href="#start-over">Start over</a></li><li><a href="#good-to-know">Good to know</a></li></ul></nav>
     <h2 id="getting-started">Getting started</h2>
-    <p>SquadChart welcomes you and gives you a short message to send to your orchestrator. After you send it, drop <strong>team-intake.md</strong> into the chat.</p>
+    <p>SquadChart welcomes you and gives you a short message to send to your orchestrator. After you send it, drop <strong>team-intake.md</strong> from the intake prompt.</p>
     <p>If a saved team is already there when you drop a new file, you’ll be asked before it is replaced. If you cancel, the saved team stays as it is.</p>
-    <p>SquadChart maps up to 10 bots. If the file has more than that, it stops and asks you to type <strong>Start over</strong> to try again. Any team you already saved is left as it is.</p>
+    <p>SquadChart maps up to 40 bots. If the file has more than that, it stops and asks you to type <strong>Start over</strong> to try again. Any team you already saved is left as it is.</p>
     <h3>Chart tools</h3>
     <p>The first time, it may ask: <strong>Can I install my chart tools (Mermaid and Chromium)?</strong> Choose <strong>Yes</strong> or <strong>No</strong>. The tools are installed only if you say Yes.</p>
     <figure><a href="../assets/tutorial/chart-tools-install.png"><picture><source srcset="../assets/tutorial/chart-tools-install.webp" type="image/webp"><img src="../assets/tutorial/chart-tools-install.png" width="711" height="187" loading="eager" decoding="async" alt="The chart-tools ask."></picture></a><figcaption>The chart-tools ask.</figcaption></figure>
@@ -78,7 +78,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Once the file is in, a few questions may come before the charts.</p>
     <p>If some of your handoffs name bots that aren’t in the file, you’ll be asked whether to leave them all off the charts, or keep them all as outside notes.</p>
     <figure><a href="../assets/tutorial/outside-bots.png"><picture><source srcset="../assets/tutorial/outside-bots.webp" type="image/webp"><img src="../assets/tutorial/outside-bots.png" width="706" height="227" loading="eager" decoding="async" alt="The outside-bots question, when it applies."></picture></a><figcaption>The outside-bots question, when it applies.</figcaption></figure>
-    <p>Then it always asks <strong>Use groups? If No, lines follow Reports to.</strong> Choose <strong>Yes</strong> or <strong>No</strong>. You can’t switch this mid-way. To answer the other way later, type <strong>Start over</strong>. It’s designed to ask first: <strong>Delete your saved team?</strong> Choose <strong>Yes, delete it</strong>, then share the team again and answer Use groups? the other way.</p>
+    <p>Then it always asks <strong>Use groups? If No, lines follow Reports to.</strong> Choose <strong>Yes</strong> or <strong>No</strong>. You can switch later: after the first charts, type <strong>Groups on</strong> or <strong>Groups off</strong> by itself.</p>
     <figure><a href="../assets/tutorial/use-groups.png"><picture><source srcset="../assets/tutorial/use-groups.webp" type="image/webp"><img src="../assets/tutorial/use-groups.png" width="700" height="181" loading="eager" decoding="async" alt="The Use groups? question."></picture></a><figcaption>The Use groups? question.</figcaption></figure>
     <p>If no bot coordinates the team, it may also ask you to name an orchestrator, or it will route groups to you. You can change this later.</p>
     <h2 id="groups-on-off">Groups on or off</h2>
@@ -87,6 +87,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Here’s how the same sample team looks each way. These are the high-resolution sample charts (the in-image footer is cropped off so it doesn’t clash with the page footer). The first-render and Finish screenshots below are also groups on.</p>
     <figure><a href="../assets/tutorial/groups-on-org.png"><picture><source srcset="../assets/tutorial/groups-on-org.webp" type="image/webp"><img src="../assets/tutorial/groups-on-org.png" width="3016" height="1088" loading="lazy" decoding="async" alt="Groups on — the sample team in its groups (Creative, Personal, Research, and Ungrouped)."></picture></a><figcaption>Groups on — the sample team in its groups (Creative, Personal, Research, and Ungrouped).</figcaption></figure>
     <figure><a href="../assets/tutorial/groups-off-org.png"><picture><source srcset="../assets/tutorial/groups-off-org.webp" type="image/webp"><img src="../assets/tutorial/groups-off-org.png" width="2248" height="1037" loading="lazy" decoding="async" alt="Groups off — the same sample team, with lines following who reports to whom."></picture></a><figcaption>Groups off — the same sample team, with lines following who reports to whom.</figcaption></figure>
+    <p>To switch, type <strong>Groups on</strong> or <strong>Groups off</strong> by itself, any time after your first charts. SquadChart confirms with <strong>Changed: Groups on</strong> or <strong>Changed: Groups off</strong>. It doesn’t redraw right away; your next chart shows the new layout. Your groups, colors and group order stay saved, so switching back brings them back. Type <strong>Undo</strong> to take the switch back.</p>
     <p>When groups are off, <strong>Group order</strong> and <strong>Put</strong> or <strong>Move</strong> into a group make no change; SquadChart says groups are off. You can still reorder bots that share a parent, for example: <strong>Move Seedling to the left of Metric</strong>. With groups on, <strong>Bot order</strong> and a move left or right must name the group.</p>
     <p>The Directory changes the same way. With groups on, bots are listed under their groups. With groups off, they're laid out by who they report to. Turning groups on or off changes only how the team is laid out. It doesn't change your handoffs or how many there are. The charts here are examples from different snapshots, so the two views, including the summary counts, won't match each other exactly.</p>
     <figure><a href="../assets/tutorial/groups-on-directory-roster.png"><picture><source srcset="../assets/tutorial/groups-on-directory-roster.webp" type="image/webp"><img src="../assets/tutorial/groups-on-directory-roster.png" width="1824" height="2336" loading="lazy" decoding="async" alt="The sample Directory roster with groups on."></picture></a><figcaption>The sample Directory roster with groups on.</figcaption></figure>
@@ -107,7 +108,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="ex">move quill to admin, bot smith and wrench report to atlas</div>
     <p>SquadChart confirms each change with a <strong>Changed:</strong> line, for example:</p>
     <div class="ex">Changed: Quill's group is Admin.<br>Changed: Quill reports to Daniel.<br>Changed: Quill's color is Navy.<br>Changed: Bot Smith reports to Atlas.<br>Changed: Wrench reports to Atlas.</div>
-    <p>It then reminds you that you can type another change, or type <strong>new Org Chart</strong> or <strong>new Directory</strong> to see them, then <strong>Finish</strong>.</p>
+    <p>It then reminds you that you can type another change, or type <strong>new Org Chart</strong> or <strong>new Directory</strong> to see them, <strong>Groups on</strong> or <strong>Groups off</strong> to switch grouping, <strong>Undo</strong> to take back your last change, then <strong>Finish</strong>.</p>
     <figure><a href="../assets/tutorial/changes.png"><picture><source srcset="../assets/tutorial/changes.webp" type="image/webp"><img src="../assets/tutorial/changes.png" width="1081" height="382" loading="lazy" decoding="async" alt="A message with more than one change, and the Changed: confirmations."></picture></a><figcaption>A message with more than one change, and the Changed: confirmations.</figcaption></figure>
     <h2 id="handoffs">Handoffs</h2>
     <p><strong>What a handoff is.</strong> A handoff is work one bot sends to another — who sends what, and to whom. It can be direct, or it can go via the orchestrator or be informal.</p>
@@ -162,9 +163,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="ex">In Admin, move Quill to the left of Atlas</div>
     <p>With groups off, a move left or right doesn’t name a group. Bot Smith and Wrench are the peers who report to Daniel.</p>
     <div class="ex">Move Wrench to the left of Bot Smith</div>
+    <h3>Fixed commands</h3>
+    <p>These seven commands are typed by themselves:</p>
+    <ul>
+    <li><strong>new Org Chart</strong> — redraws your Org Chart.</li>
+    <li><strong>new Directory</strong> — redraws your Directory and updates <strong>team-directory.md</strong>.</li>
+    <li><strong>Groups on</strong> and <strong>Groups off</strong> — switch grouping, any time after your first charts.</li>
+    <li><strong>Undo</strong> — takes back your last change. If there’s nothing to undo, it says <strong>Nothing to undo.</strong></li>
+    <li><strong>Finish</strong> — gives you your final charts and files.</li>
+    <li><strong>Start over</strong> — clears your saved team, after asking first.</li>
+    </ul>
     <h2 id="finish">Finish</h2>
     <p>When you’re ready, type <strong>Finish</strong> by itself.</p>
-    <p>You get your Org Chart, the Directory (the image and <strong>team-directory.md</strong>), and <strong>team-changes.md</strong>. The summary in this Finish shot is <strong>10 bots · 37 handoff rows · 0 outside notes</strong>. The org chart shows the updates from the change above: Quill now sits in the admin row with Atlas.</p>
+    <p>You get your Org Chart (<strong>team-org-chart.png</strong>), the Directory (<strong>team-directory.png</strong>, split into parts such as <strong>team-directory-1.png</strong> and <strong>team-directory-2.png</strong> when a large team makes it very tall, plus <strong>team-directory.md</strong>), <strong>team-changes.md</strong>, <strong>team-record.json</strong> and <strong>changelog.md</strong>. You also get a private, wide interactive Page with your team’s reports-to tree and a handoff table you can filter. The summary in this Finish shot is <strong>10 bots · 37 handoff rows · 0 outside notes</strong>. The org chart shows the updates from the change above: Quill now sits in the admin row with Atlas.</p>
     <p>It also says: <strong>Saved until you type Start over. To change more, type an entry as before, like Put bot in group, then Finish to re-render.</strong></p>
     <figure class="wide"><a href="../assets/tutorial/finish.png"><picture><source srcset="../assets/tutorial/finish.webp" type="image/webp"><img src="../assets/tutorial/finish.png" width="712" height="585" loading="lazy" decoding="async" alt="What Finish delivers: the updated Org Chart and Directory, team-directory.md, team-changes.md, the summary line, and the Saved until Start over note."></picture></a><figcaption>What Finish delivers: the updated Org Chart and Directory, team-directory.md, team-changes.md, the summary line, and the Saved until Start over note.</figcaption></figure>
     <p><strong>Using team-changes.md.</strong> This file lists what you changed since your team file, bot by bot. Each bot’s changes are under its current name, and handoff changes are under the bot that sends them. In the sample, it shows Quill moving from Personal to Admin, and Bot Smith and Wrench now reporting to Atlas instead of Daniel. If nothing changed, it says <strong>No changes since intake.</strong> Group order and the outside-bots choice aren’t included.</p>
@@ -179,11 +190,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h3>Commands</h3>
     <ul>
     <li>At any time, you can ask SquadChart to <strong>show me a list of all commands you will accept for charts grouped by theme</strong>, and it will pull up the list.</li>
-    <li>Type <strong>new Org Chart</strong>, <strong>new Directory</strong>, <strong>Finish</strong> or <strong>Start over</strong> by itself. For everything else, you can list several changes in the same message.</li>
+    <li>Type <strong>new Org Chart</strong>, <strong>new Directory</strong>, <strong>Groups on</strong>, <strong>Groups off</strong>, <strong>Undo</strong>, <strong>Finish</strong> or <strong>Start over</strong> by itself. For everything else, you can list several changes in the same message.</li>
     </ul>
     <h3>Groups</h3>
     <ul>
-    <li>You can’t switch groups on or off mid-way. Type <strong>Start over</strong>. It’s designed to ask first; choose <strong>Yes, delete it</strong>, then share the team again and answer <strong>Use groups?</strong> the other way.</li>
+    <li>To switch groups on or off after your first charts, type <strong>Groups on</strong> or <strong>Groups off</strong> by itself. Your next chart shows the new layout.</li>
     <li>When groups are off, <strong>Group order</strong> and <strong>Put</strong> or <strong>Move</strong> into a group make no change; SquadChart says groups are off. You can still reorder bots that share a parent, for example: <strong>Move Seedling to the left of Metric</strong>.</li>
     <li>With groups on, name the group when you set <strong>Bot order</strong> or move a bot left or right.</li>
     <li><strong>Group order</strong> lists every group but Admin. Admin can’t be reordered that way.</li>
@@ -195,7 +206,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </ul>
     <h3>Limits and timing</h3>
     <ul>
-    <li>SquadChart maps up to 10 bots. If the file has more than that, it stops and asks you to type <strong>Start over</strong> to try again.</li>
+    <li>SquadChart maps up to 40 bots. If the file has more than that, it stops and asks you to type <strong>Start over</strong> to try again.</li>
     <li>Charts can take several minutes to render, both the first time and after <strong>new Org Chart</strong>, <strong>new Directory</strong>, or <strong>Finish</strong>.</li>
     </ul>
     <nav><a href="../">Back to SquadChart™</a> · <a href="../tutorial/">Tutorial</a> · <a href="../rules/">Rules and limits</a></nav>
